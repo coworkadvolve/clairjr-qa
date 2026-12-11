@@ -1,0 +1,205 @@
+/*
+ * Welcome popup (Blazo fan heater). Desktop (>= 640px): text over the 800 x 600 artwork,
+ * sizes in cqw = px / 8 of the reference. Phones: headline stays on the picture, product
+ * details and the button go in a panel below it so the text stays readable.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 8, 6, 0.72);
+  animation: fadeIn 0.25s ease-out;
+}
+
+.dialog {
+  position: relative;
+  width: min(800px, 100%, calc((100vh - 32px) * 4 / 3));
+  container-type: inline-size;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2a1b12;
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.3s ease-out;
+  font-family: var(--font-barlow), Barlow, system-ui, sans-serif;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.close:hover { background: #f27823; border-color: #f27823; }
+
+.headline {
+  position: absolute;
+  left: 6.6cqw;
+  top: 15.6cqw;
+  margin: 0;
+  font-family: Gilroy, system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+}
+
+.headline span { display: block; }
+
+.q1 { font-size: max(3.9cqw, 17px); }
+.q2 { font-size: max(5.15cqw, 22px); color: #f27823; }
+
+/* Phone layout: panel under the picture. */
+.details {
+  padding: 18px 20px 22px;
+  background: linear-gradient(180deg, #3d2417 0%, #24160e 100%);
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar {
+  width: 4px;
+  align-self: stretch;
+  background: #f27823;
+  margin: 3px 0;
+}
+
+.name {
+  margin: 0;
+  font-family: Gilroy, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.sub {
+  margin: 6px 0 0 14px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #f2f2f2;
+}
+
+.list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0 0 0 2px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.list li { position: relative; padding-left: 16px; }
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f27823;
+}
+
+.button {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  background: #f27823;
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s;
+}
+
+.button:hover { background: #d0611a; }
+
+.note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .details {
+    position: absolute;
+    left: 6.6cqw;
+    top: 32.6cqw;
+    padding: 0;
+    background: none;
+  }
+
+  .product { gap: 1.9cqw; }
+  .bar { width: 0.5cqw; margin: 0.5cqw 0; }
+  .name { font-size: 5.6cqw; }
+  .sub { margin: 0.4cqw 0 0 2.4cqw; font-size: 2.6cqw; }
+
+  .list {
+    margin-top: 5.3cqw;
+    padding-left: 0.6cqw;
+    font-size: 2.5cqw;
+    line-height: 1.6;
+  }
+
+  .list li { padding-left: 2.1cqw; }
+  .list li::before { width: 0.85cqw; height: 0.85cqw; }
+
+  .button {
+    margin-top: 4.6cqw;
+    width: auto;
+    height: 4.5cqw;
+    padding: 0 2cqw;
+    font-size: 2.25cqw;
+    gap: 1cqw;
+  }
+
+  .note { display: none; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .dialog { animation: none; }
+}

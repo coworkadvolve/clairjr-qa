@@ -16,6 +16,7 @@ import type { Catalogue, Testimonial } from '@/lib/content-types';
 import type { BlogPost } from '@/lib/blog';
 import { BlogCard } from '@/components/BlogCard';
 import { HeroBannerSlider } from '@/components/HeroBannerSlider';
+import { WinterPopup } from '@/components/WinterPopup';
 
 // Featured Products section on the home page; set to false to hide it.
 const SHOW_FEATURED_PRODUCTS = true;
@@ -51,6 +52,7 @@ export function HomePageV2({ initialProducts, testimonials, catalogues, blogPost
   return (
     <div>
       <HeroBannerSlider onDownloadCatalogue={() => setCataloguePopupOpen(true)} />
+      <WinterPopup />
 
       <Section background="white">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
