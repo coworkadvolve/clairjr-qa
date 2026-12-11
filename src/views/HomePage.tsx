@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, CheckCircle2, TrendingUp, Download, Quote, Star } from 'lucide-react';
@@ -13,6 +13,9 @@ import { routes } from '@/lib/routes';
 import type { Catalogue, Testimonial } from '@/lib/content-types';
 import type { BlogPost } from '@/lib/blog';
 import { BlogCard } from '@/components/BlogCard';
+
+// Featured Products section on the home page; set to false to hide it.
+const SHOW_FEATURED_PRODUCTS = true;
 
 export interface FeaturedProduct {
   id: string;
@@ -29,9 +32,11 @@ interface HomePageProps {
   testimonials: Testimonial[];
   catalogues: Catalogue[];
   blogPosts: BlogPost[];
+  /** Server-rendered FAQ section, shown just above the closing call to action. */
+  faqSection?: ReactNode;
 }
 
-export function HomePage({ initialProducts, testimonials, catalogues, blogPosts }: HomePageProps) {
+export function HomePage({ initialProducts, testimonials, catalogues, blogPosts, faqSection }: HomePageProps) {
   const router = useRouter();
   const [quotePopupOpen, setQuotePopupOpen] = useState(false);
   const [cataloguePopupOpen, setCataloguePopupOpen] = useState(false);
@@ -70,9 +75,9 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts 
                   <Button
                     variant="primary"
                     size="lg"
-                    className="group"
+                    className="group !bg-brand-orange hover:!bg-brand-orange-dark"
                   >
-                    Explore Solutions
+                    Explore Products
                     <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                   </Button>
                 </Link>
@@ -256,6 +261,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts 
         </div>
       </Section>
 
+      {SHOW_FEATURED_PRODUCTS && (
       <Section background="gray">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-neutral-900">
@@ -267,13 +273,13 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts 
         </div>
 
         {products.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-neutral-200 animate-pulse h-96 rounded"></div>
+              <div key={i} className="bg-neutral-200 animate-pulse aspect-[3/4] rounded"></div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {products.map((product) => (
                     <ProductCard
                       key={product.id}
@@ -303,9 +309,10 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts 
           </Link>
         </div>
       </Section>
+      )}
 
 
-      <Section background="white">
+      <Section background="white" className="overflow-x-clip">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-neutral-900">
             Dealer Network
@@ -480,6 +487,8 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts 
           ))}
         </div>
       </Section>
+
+      {faqSection}
 
       <Section background="dark" className="!pb-8 md:!pb-12">
         <div className="text-center max-w-4xl mx-auto">

@@ -4,6 +4,8 @@ import { getCatalog, productPath } from '@/lib/catalog';
 import { blurb, sized } from '@/lib/catalog/format';
 import { pageMetadata } from '@/lib/seo/metadata';
 import blogService from '@/lib/blog';
+import { FaqSection } from '@/components/FaqSection';
+import { generalFaqs } from '@/lib/seo/faqs';
 
 export const metadata = pageMetadata.home;
 
@@ -34,11 +36,13 @@ async function getFeaturedProducts(limit = 8): Promise<FeaturedProduct[]> {
 }
 
 export default async function Page() {
-  const [featuredProducts, testimonials, catalogues, blogPosts] = await Promise.all([
+  const [featuredProducts, testimonials, catalogues, blogPosts, siteSettings, catalog] = await Promise.all([
     getFeaturedProducts().catch(() => []),
     contentService.getTestimonials(),
     contentService.getCatalogues(),
     blogService.getHomepagePosts(),
+    contentService.getSiteSettings(),
+    getCatalog().catch(() => ({ categories: [], products: [] })),
   ]);
 
   return (
@@ -47,6 +51,13 @@ export default async function Page() {
       testimonials={testimonials}
       catalogues={catalogues}
       blogPosts={blogPosts}
+      faqSection={
+        <FaqSection
+          faqs={generalFaqs(siteSettings, catalog.categories)}
+          path="/"
+          intro="Quick answers about Clair Electronics, our lighting range and how to work with us."
+        />
+      }
     />
   );
 }

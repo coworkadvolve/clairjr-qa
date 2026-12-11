@@ -7,22 +7,22 @@ import { CategorySidebar, MobileCategories } from '@/components/products/Categor
 import { CategoryTiles } from '@/components/products/CategoryTiles';
 import { LegacyRedirect } from '@/components/products/LegacyRedirect';
 import { ProductIndexSearch } from '@/components/products/ProductIndexSearch';
-import { getCatalog, groupLabel, type Group } from '@/lib/catalog';
+import { RangeCatalogueCard } from '@/components/products/RangeCatalogueCard';
+import { getCatalog, GROUP_COPY, groupLabel, GROUPS, productsRobots, type Group } from '@/lib/catalog';
 import legacyProducts from '@/data/products.json';
 
 export const dynamicParams = false;
 
-const GROUPS: Group[] = ['indoor', 'outdoor'];
-const LEDE: Record<Group, string> = {
-  indoor: 'Luminaires for offices, retail, hospitality, healthcare, homes and industry.',
-  outdoor: 'Luminaires for facades, landscapes, streets, water features and public spaces.',
-};
+const LEDE = (g: Group) => GROUP_COPY[g].lede;
 
 // Old single-level product addresses (/products/<slug>) from the previous catalogue.
 const LEGACY = (legacyProducts as { slug: string }[]).map((p) => p.slug).filter((s) => !GROUPS.includes(s as Group));
 
-export function generateStaticParams() {
-  return [...GROUPS, ...LEGACY].map((group) => ({ group }));
+export async function generateStaticParams() {
+  // Groups without any categories yet (before an import) get no page.
+  const { categories } = await getCatalog().catch(() => ({ categories: [] as { group: string }[] }));
+  const live = GROUPS.filter((g) => g === 'indoor' || g === 'outdoor' || categories.some((c) => c.group === g));
+  return [...live, ...LEGACY].map((group) => ({ group }));
 }
 
 type Props = { params: Promise<{ group: string }> };
@@ -33,9 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Products', robots: { index: false, follow: true }, alternates: { canonical: '/products' } };
   }
   return {
-    title: groupLabel(group),
-    description: `${groupLabel(group)} from Clair Lighting. ${LEDE[group as Group]}`,
+    title: group === 'wires-and-cables' ? 'Wires & Cables | Tortek by Clair' : groupLabel(group),
+    description:
+      group === 'wires-and-cables' || group === 'general-lighting'
+        ? LEDE(group as Group)
+        : `${groupLabel(group)} from Clair Lighting. ${LEDE(group as Group)}`,
     alternates: { canonical: `/products/${group}` },
+    robots: productsRobots,
   };
 }
 
@@ -59,14 +63,15 @@ export default async function GroupPage({ params }: Props) {
   }
 
   const g = group as Group;
-  const { categories, products } = await getCatalog();
+  const { categories, products, catalogues } = await getCatalog();
   const pool = products.filter((p) => p.primary.group === g);
+  const catalogue = catalogues.find((c) => c.group === g);
 
   return (
     <div className="cp">
       <Band
         title={groupLabel(g)}
-        text={LEDE[g]}
+        text={LEDE(g)}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products' }, { label: groupLabel(g) }]}
       />
       <div className="shell">
@@ -74,8 +79,26 @@ export default async function GroupPage({ params }: Props) {
           <CategorySidebar categories={categories} total={products.length} />
           <div>
             <MobileCategories categories={categories} />
-            <ProductIndexSearch products={pool}>
-              <CategoryTiles categories={categories} group={g} total={pool.length} />
+            {catalogue && <RangeCatalogueCard catalogue={catalogue} />}
+            <ProductIndexSearch
+              products={pool}
+              placeholder={g === 'general-lighting' ? 'Search general lighting or item codes' : `Search ${groupLabel(g).toLowerCase()}`}
+            >
+              {g === 'general-lighting' ? (
+                <>
+                  <CategoryTiles categories={categories} group={g} section="Lighting" total={pool.length} />
+                  <CategoryTiles
+                    categories={categories}
+                    group={g}
+                    section="Electrical"
+                    title="Electrical"
+                    id="electrical"
+                    total={pool.length}
+                  />
+                </>
+              ) : (
+                <CategoryTiles categories={categories} group={g} total={pool.length} />
+              )}
             </ProductIndexSearch>
           </div>
         </div>

@@ -28,7 +28,8 @@ export function CategoryBrowser({ title, products, filters, fallbackBlurb }: Pro
     const needle = q.trim().toLowerCase();
     return products.filter(
       (p) =>
-        (!needle || p.name.toLowerCase().includes(needle) || (p.kind || '').toLowerCase().includes(needle)) &&
+        (!needle ||
+          [p.name, p.kind, p.tagline, ...(p.codes ?? [])].some((x) => (x || '').toLowerCase().includes(needle))) &&
         (!m.size || mounts(p).some((x) => m.has(x))) &&
         (!o.size || o.has(opticClass(p))),
     );
@@ -46,6 +47,7 @@ export function CategoryBrowser({ title, products, filters, fallbackBlurb }: Pro
     setQ('');
   };
   const hasChips = filters.mounting.length + filters.optic.length > 0;
+  const hasCodes = products.some((p) => p.codes?.length);
 
   return (
     <>
@@ -71,9 +73,13 @@ export function CategoryBrowser({ title, products, filters, fallbackBlurb }: Pro
           ))}
         </div>
       )}
-      {products.length > 8 && (
+      {(products.length > 8 || hasCodes) && (
         <div style={{ margin: '0 0 18px' }}>
-          <SearchBox value={q} onChange={setQ} placeholder={`Search ${title.toLowerCase()}`} />
+          <SearchBox
+            value={q}
+            onChange={setQ}
+            placeholder={hasCodes ? `Search ${title.toLowerCase()} or item codes` : `Search ${title.toLowerCase()}`}
+          />
         </div>
       )}
       <div className="grid">

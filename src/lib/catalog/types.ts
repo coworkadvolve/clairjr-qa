@@ -1,4 +1,10 @@
-export type Group = 'indoor' | 'outdoor';
+export type Group = 'indoor' | 'outdoor' | 'general-lighting' | 'wires-and-cables';
+export type Line = 'architectural' | 'general-lighting' | 'wires-and-cables';
+
+/** Groups in menu and page order. */
+export const GROUPS: Group[] = ['indoor', 'outdoor', 'general-lighting', 'wires-and-cables'];
+export const RANGE_GROUPS: Group[] = ['general-lighting', 'wires-and-cables'];
+export const isRangeGroup = (g: string | null | undefined) => g === 'general-lighting' || g === 'wires-and-cables';
 
 export interface CatalogImage {
   /** Base URL of the image (Sanity CDN). Size with `sized()`. */
@@ -70,7 +76,15 @@ export interface CategoryRef {
   group: Group;
 }
 
+export interface LinkItem {
+  title: string;
+  url: string;
+}
+
 export interface Category extends CategoryRef {
+  /** General Lighting only: "Lighting" or "Electrical". */
+  section: string | null;
+  architecturalAlternatives: LinkItem[];
   description: string;
   icon: string | null;
   order: number;
@@ -89,6 +103,27 @@ export interface ProductSummary {
   mounting: string | null;
   optic: string | null;
   power: string | null;
+  /** General Lighting and Wires & Cables only. */
+  line?: Line | null;
+  tagline?: string | null;
+  brand?: string | null;
+  /** General Lighting item codes, for search. */
+  codes?: string[] | null;
+}
+
+export interface DataTable {
+  title?: string | null;
+  columns: string[];
+  rows: { cells: string[] }[];
+  note?: string | null;
+}
+
+export interface RangeCatalogue {
+  group: Group;
+  title: string;
+  file: CatalogFile | null;
+  /** Page images in PDF order. */
+  pages: CatalogImage[];
 }
 
 export interface Product extends ProductSummary {
@@ -108,4 +143,18 @@ export interface Product extends ProductSummary {
   datasheet: CatalogFile | null;
   documents: ProductDocument[];
   allCategories: CategoryRef[];
+
+  // General Lighting and Wires & Cables
+  intro: string[];
+  featuresTitle: string | null;
+  keyFigures: { value: string; label: string }[];
+  specList: LabelValue[];
+  construction: { layer: string; detail?: string | null }[];
+  itemCodes: DataTable | null;
+  tables: DataTable[];
+  cataloguePage: number | null;
+  cataloguePdfPage: number | null;
+  cataloguePageImage: CatalogImage | null;
+  datasheetNote: string | null;
+  related: string[];
 }

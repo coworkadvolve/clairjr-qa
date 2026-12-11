@@ -27,8 +27,9 @@ export function pathnameToNavKey(pathname: string): string {
 }
 
 /**
- * Show "Products" in the header (desktop and mobile). Set to false to hide it
- * temporarily; the product pages still work by direct link either way.
+ * Show "Products" in the header (desktop and mobile). Set to false to hide it again;
+ * the product pages still work by direct link. While false, the product pages are also
+ * kept out of the sitemap and marked noindex.
  */
 export const SHOW_PRODUCTS_IN_HEADER = true;
 
@@ -38,7 +39,7 @@ export const navItems = [
   { label: 'Catalogue', href: routes.catalogue, value: 'catalogue' },
   { label: 'About', href: routes.about, value: 'about' },
   { label: 'Services', href: routes.services, value: 'services' },
-  { label: 'Blog', href: routes.blog, value: 'blog' },
+  { label: 'Blogs', href: routes.blog, value: 'blog' },
   { label: 'Franchise', href: routes.franchise, value: 'franchise' },
   { label: 'Contact', href: routes.contact, value: 'contact' },
 ] as const;
@@ -51,7 +52,7 @@ export const footerQuickLinks = [
   { label: 'Catalogue', href: routes.catalogue },
   { label: 'About', href: routes.about },
   { label: 'Services', href: routes.services },
-  { label: 'Blog', href: routes.blog },
+  { label: 'Blogs', href: routes.blog },
   { label: 'Franchise', href: routes.franchise },
   { label: 'Contact', href: routes.contact },
 ] as const;

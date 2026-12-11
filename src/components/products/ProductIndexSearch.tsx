@@ -11,13 +11,24 @@ import { SearchBox } from './SearchBox';
  * Product search across every category, run in the browser over a compact index
  * built at deploy time. With an empty query the category tiles (children) show.
  */
-export function ProductIndexSearch({ products, children }: { products: ProductSummary[]; children: ReactNode }) {
+export function ProductIndexSearch({
+  products,
+  children,
+  placeholder = 'Search all products or item codes',
+}: {
+  products: ProductSummary[];
+  children: ReactNode;
+  placeholder?: string;
+}) {
   const [q, setQ] = useState('');
   const index = useMemo(
     () =>
       products.map((p) => ({
         p,
-        text: [p.name, p.kind, p.primary.title, p.mounting, p.optic, p.power].filter(Boolean).join(' ').toLowerCase(),
+        text: [p.name, p.kind, p.primary.title, p.mounting, p.optic, p.power, p.tagline, p.brand, ...(p.codes ?? [])]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase(),
       })),
     [products],
   );
@@ -31,7 +42,7 @@ export function ProductIndexSearch({ products, children }: { products: ProductSu
   return (
     <>
       <div className="idx-search">
-        <SearchBox value={q} onChange={setQ} placeholder="Search all products" />
+        <SearchBox value={q} onChange={setQ} placeholder={placeholder} />
       </div>
       {needle ? (
         <section className="results" aria-live="polite">

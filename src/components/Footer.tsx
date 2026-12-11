@@ -9,22 +9,26 @@ interface FooterProps {
   productMenu?: ProductMenu | null;
 }
 
-const FALLBACK_PRODUCT_LINKS = [
-  { label: 'Indoor Lights', href: '/products/indoor' },
-  { label: 'Outdoor Lights', href: '/products/outdoor' },
-];
+const GROUP_LINKS: Record<string, string> = {
+  indoor: 'Indoor Lights',
+  outdoor: 'Outdoor Lights',
+  'general-lighting': 'General Lighting',
+  'wires-and-cables': 'Wires & Cables',
+};
 
 export function Footer({ siteSettings, productMenu }: FooterProps) {
-  // Two group links, then the largest categories of each group.
+  // One link per product line, then the largest categories of the architectural groups.
   const productLinks = productMenu?.total
     ? [
-        ...FALLBACK_PRODUCT_LINKS,
-        ...productMenu.groups.flatMap((g) =>
-          [...g.categories]
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 2)
-            .map((c) => ({ label: c.title, href: `/products/${g.group}/${c.slug}` })),
-        ),
+        ...productMenu.groups.map((g) => ({ label: GROUP_LINKS[g.group] ?? g.group, href: `/products/${g.group}` })),
+        ...productMenu.groups
+          .filter((g) => g.group === 'indoor' || g.group === 'outdoor')
+          .flatMap((g) =>
+            [...g.categories]
+              .sort((a, b) => b.count - a.count)
+              .slice(0, 2)
+              .map((c) => ({ label: c.title, href: `/products/${g.group}/${c.slug}` })),
+          ),
       ]
     : [{ label: 'All Products', href: routes.products }];
   const { address } = siteSettings;
@@ -101,6 +105,19 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
           </div>
 
           <div>
+            <h3 className="text-white font-semibold text-lg mb-6">Products</h3>
+            <ul className="space-y-3 text-sm">
+              {productLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-white hover:text-brand-orange transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h3 className="text-white font-semibold text-lg mb-6">Quick Links</h3>
             <ul className="space-y-3">
               {footerQuickLinks.map((item) => (
@@ -110,19 +127,6 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
                     className="text-white hover:text-brand-orange transition-colors text-sm"
                   >
                     {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Products</h3>
-            <ul className="space-y-3 text-sm">
-              {productLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-white hover:text-brand-orange transition-colors">
-                    {l.label}
                   </Link>
                 </li>
               ))}

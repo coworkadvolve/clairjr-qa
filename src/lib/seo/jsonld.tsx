@@ -125,3 +125,16 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
     />
   );
 }
+
+export function faqPageJsonLd(faqs: { question: string; answer: string }[], path: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: `${siteConfig.url}${path}`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}

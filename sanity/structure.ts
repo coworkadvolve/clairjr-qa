@@ -1,6 +1,8 @@
 import type { StructureBuilder, StructureResolver } from 'sanity/structure';
 
-const productsByGroup = (S: StructureBuilder, group: 'indoor' | 'outdoor', title: string) =>
+type Group = 'indoor' | 'outdoor' | 'general-lighting' | 'wires-and-cables';
+
+const productsByGroup = (S: StructureBuilder, group: Group, title: string) =>
   S.listItem()
     .title(title)
     .id(`products-${group}`)
@@ -39,6 +41,9 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       productsByGroup(S, 'indoor', 'Indoor Lights'),
       productsByGroup(S, 'outdoor', 'Outdoor Lights'),
+      productsByGroup(S, 'general-lighting', 'General Lighting'),
+      productsByGroup(S, 'wires-and-cables', 'Wires & Cables'),
+      S.documentTypeListItem('rangeCatalogue').title('Range catalogues (General Lighting, Wires & Cables)'),
       S.documentTypeListItem('product').title('All products'),
       S.documentTypeListItem('productCategory').title('All product categories'),
     ]);

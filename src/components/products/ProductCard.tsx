@@ -29,7 +29,7 @@ export function ProductCard({ product, fallbackBlurb = '' }: { product: ProductS
         <h3>
           <Link href={href}>{product.name}</Link>
         </h3>
-        <p>{blurb(product, fallbackBlurb)}</p>
+        <p>{product.tagline || blurb(product, fallbackBlurb)}</p>
         <div className="act">
           <Link className="more" href={href}>
             View Details

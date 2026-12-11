@@ -1,0 +1,329 @@
+[
+ {
+  "slug": "bulbs",
+  "title": "Bulbs",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Energy-saving bulbs from 3 to 65 watts, including motion-sensing and rechargeable emergency bulbs.",
+  "icon": "bulb",
+  "order": 0,
+  "productCount": 3,
+  "url": "/products/general-lighting/bulbs",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "battens-and-tube-lights",
+  "title": "Battens & Tube Lights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "T5 and T8 battens, retrofit tubes and weatherproof sealed battens.",
+  "icon": "linear",
+  "order": 1,
+  "productCount": 5,
+  "url": "/products/general-lighting/battens-and-tube-lights",
+  "architecturalAlternatives": [
+   {
+    "title": "Linear Lights",
+    "url": "/products/indoor/linear-lights"
+   }
+  ]
+ },
+ {
+  "slug": "panel-and-slim-downlights",
+  "title": "Panel & Slim Downlights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Recessed and surface slim panels, colour-ring and 3-in-1 downlights, flat panels and add-on rings.",
+  "icon": "panel",
+  "order": 2,
+  "productCount": 16,
+  "url": "/products/general-lighting/panel-and-slim-downlights",
+  "architecturalAlternatives": [
+   {
+    "title": "Panel Lights",
+    "url": "/products/indoor/panel-lights"
+   },
+   {
+    "title": "Recessed Downlights",
+    "url": "/products/indoor/recessed-downlights"
+   }
+  ]
+ },
+ {
+  "slug": "surface-lights",
+  "title": "Surface Lights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Surface-mounted round and square ceiling lights.",
+  "icon": "surface",
+  "order": 3,
+  "productCount": 3,
+  "url": "/products/general-lighting/surface-lights",
+  "architecturalAlternatives": [
+   {
+    "title": "Surface Downlights",
+    "url": "/products/indoor"
+   }
+  ]
+ },
+ {
+  "slug": "chip-on-board-downlights-and-spots",
+  "title": "Chip-on-board (COB) Downlights & Spots",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Focused chip-on-board downlights, adjustable spots and cylinders for retail, hospitality and homes.",
+  "icon": "recessed",
+  "order": 4,
+  "productCount": 13,
+  "url": "/products/general-lighting/chip-on-board-downlights-and-spots",
+  "architecturalAlternatives": [
+   {
+    "title": "Recessed Downlights",
+    "url": "/products/indoor/recessed-downlights"
+   },
+   {
+    "title": "Pendant Downlights",
+    "url": "/products/indoor/pendant-downlights"
+   }
+  ]
+ },
+ {
+  "slug": "track-and-magnetic-lights",
+  "title": "Track & Magnetic Lights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Track spots and a modular magnetic track system.",
+  "icon": "track",
+  "order": 5,
+  "productCount": 2,
+  "url": "/products/general-lighting/track-and-magnetic-lights",
+  "architecturalAlternatives": [
+   {
+    "title": "Track Lights",
+    "url": "/products/indoor"
+   },
+   {
+    "title": "Magnetic Range Lights",
+    "url": "/products/indoor/magnetic-range-lights"
+   }
+  ]
+ },
+ {
+  "slug": "linear-and-decorative",
+  "title": "Linear & Decorative",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Linear grille lights, aluminium linear profiles and decorative suspended shapes.",
+  "icon": "linear",
+  "order": 6,
+  "productCount": 3,
+  "url": "/products/general-lighting/linear-and-decorative",
+  "architecturalAlternatives": [
+   {
+    "title": "Linear Lights",
+    "url": "/products/indoor/linear-lights"
+   }
+  ]
+ },
+ {
+  "slug": "strip-and-rope-lights",
+  "title": "Strip & Rope Lights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Mains rope lights sold by the metre and 12 volt strip lights sold by the roll.",
+  "icon": "strip",
+  "order": 7,
+  "productCount": 2,
+  "url": "/products/general-lighting/strip-and-rope-lights",
+  "architecturalAlternatives": [
+   {
+    "title": "LED Strip & Profile Lights",
+    "url": "/products/indoor"
+   },
+   {
+    "title": "LED Strip Lights",
+    "url": "/products/outdoor"
+   }
+  ]
+ },
+ {
+  "slug": "flood-and-canopy-lights",
+  "title": "Flood & Canopy Lights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Flood lights from 10 to 400 watts and canopy lights for fuel stations.",
+  "icon": "flood",
+  "order": 8,
+  "productCount": 5,
+  "url": "/products/general-lighting/flood-and-canopy-lights",
+  "architecturalAlternatives": [
+   {
+    "title": "Flood Lights",
+    "url": "/products/outdoor"
+   }
+  ]
+ },
+ {
+  "slug": "street-lights",
+  "title": "Street Lights",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Street lights from 20 to 250 watts for highways, colonies and campuses.",
+  "icon": "pole",
+  "order": 9,
+  "productCount": 5,
+  "url": "/products/general-lighting/street-lights",
+  "architecturalAlternatives": [
+   {
+    "title": "Pole Lights",
+    "url": "/products/outdoor"
+   }
+  ]
+ },
+ {
+  "slug": "high-bay-and-industrial",
+  "title": "High Bay & Industrial",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "High bays and well-glass lights for warehouses and industrial sheds.",
+  "icon": "industrial",
+  "order": 10,
+  "productCount": 2,
+  "url": "/products/general-lighting/high-bay-and-industrial",
+  "architecturalAlternatives": [
+   {
+    "title": "Industrial Lights",
+    "url": "/products/indoor"
+   }
+  ]
+ },
+ {
+  "slug": "outdoor-and-garden",
+  "title": "Outdoor & Garden",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Bollards, in-ground lights, post tops, wall, step, spike and bulkhead lights.",
+  "icon": "bollard",
+  "order": 11,
+  "productCount": 15,
+  "url": "/products/general-lighting/outdoor-and-garden",
+  "architecturalAlternatives": [
+   {
+    "title": "Bollard Lights",
+    "url": "/products/outdoor"
+   },
+   {
+    "title": "Inground Lights",
+    "url": "/products/outdoor"
+   },
+   {
+    "title": "Post Top Lights",
+    "url": "/products/outdoor"
+   },
+   {
+    "title": "Wall Lights",
+    "url": "/products/outdoor"
+   },
+   {
+    "title": "Step Lights",
+    "url": "/products/outdoor"
+   }
+  ]
+ },
+ {
+  "slug": "emergency-and-solar",
+  "title": "Emergency & Solar",
+  "group": "general-lighting",
+  "section": "Lighting",
+  "description": "Solar street and emergency lights, rechargeable bulbs and emergency bulkheads.",
+  "icon": "emergency",
+  "order": 12,
+  "productCount": 4,
+  "url": "/products/general-lighting/emergency-and-solar",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "drivers-and-power-supplies",
+  "title": "Drivers & Power Supplies",
+  "group": "general-lighting",
+  "section": "Electrical",
+  "description": "Constant-current drivers and 12 volt power supplies for lights and strips.",
+  "icon": "driver",
+  "order": 13,
+  "productCount": 2,
+  "url": "/products/general-lighting/drivers-and-power-supplies",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "insulation-tape",
+  "title": "Insulation Tape",
+  "group": "general-lighting",
+  "section": "Electrical",
+  "description": "PVC electrical insulation tape.",
+  "icon": "tape",
+  "order": 14,
+  "productCount": 1,
+  "url": "/products/general-lighting/insulation-tape",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "wires-and-flexible-cables",
+  "title": "Wires & Flexible Cables",
+  "group": "wires-and-cables",
+  "section": null,
+  "description": "Single core building wires in FR, FR-LSH, LSZH and HRFR grades, and multicore flexible cables, to IS 694.",
+  "icon": "wires-and-flexible-cables",
+  "order": 0,
+  "productCount": 5,
+  "url": "/products/wires-and-cables/wires-and-flexible-cables",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "power-cables",
+  "title": "Power Cables",
+  "group": "wires-and-cables",
+  "section": null,
+  "description": "1.1 kV LT power cables, 1.9/3.3 kV MV power cables and aerial bunched cables.",
+  "icon": "power-cables",
+  "order": 1,
+  "productCount": 3,
+  "url": "/products/wires-and-cables/power-cables",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "control-and-instrumentation-cables",
+  "title": "Control & Instrumentation Cables",
+  "group": "wires-and-cables",
+  "section": null,
+  "description": "Control, instrumentation (shielded) and thermocouple extension and compensating cables.",
+  "icon": "control-and-instrumentation-cables",
+  "order": 2,
+  "productCount": 5,
+  "url": "/products/wires-and-cables/control-and-instrumentation-cables",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "specialty-cables",
+  "title": "Specialty Cables",
+  "group": "wires-and-cables",
+  "section": null,
+  "description": "Solar DC, mining, fire survival, flat submersible and EPR rubber cables.",
+  "icon": "specialty-cables",
+  "order": 3,
+  "productCount": 5,
+  "url": "/products/wires-and-cables/specialty-cables",
+  "architecturalAlternatives": []
+ },
+ {
+  "slug": "communication-cables",
+  "title": "Communication Cables",
+  "group": "wires-and-cables",
+  "section": null,
+  "description": "Telephone cables and RS-485 data cables.",
+  "icon": "communication-cables",
+  "order": 4,
+  "productCount": 2,
+  "url": "/products/wires-and-cables/communication-cables",
+  "architecturalAlternatives": []
+ }
+]

@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next';
 
 import { categoryPath, getCatalog, productPath } from '@/lib/catalog';
+import { SHOW_PRODUCTS_IN_HEADER } from '@/lib/routes';
 import { siteConfig } from '@/lib/seo/metadata';
 import blogService from '@/lib/blog';
 
 export const dynamic = 'force-static';
+
+// lastModified is set only where a real date is known (blog posts). Stamping every page with the
+// build time tells search engines everything changed on each deploy, so they learn to ignore it.
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ categories, products }, blogPosts] = await Promise.all([getCatalog(), blogService.getAllPosts()]);
@@ -21,30 +25,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/terms-of-service',
     '/cookie-policy',
     '/blog',
-  ].map((path) => ({
+  ]
+    .filter((path) => SHOW_PRODUCTS_IN_HEADER || path !== '/products')
+    .map((path) => ({
     url: `${siteConfig.url}${path}`,
-    lastModified: new Date(),
     changeFrequency: path === '' ? 'weekly' : 'monthly',
     priority: path === '' ? 1 : 0.8,
   }));
 
-  const productRoutes: MetadataRoute.Sitemap = [
-    ...['/products/indoor', '/products/outdoor'].map((path) => ({
+  // Product addresses are listed only once Products is shown in the menus.
+  const productRoutes: MetadataRoute.Sitemap = !SHOW_PRODUCTS_IN_HEADER ? [] : [
+    ...[...new Set(categories.map((c) => c.group))].map((g) => `/products/${g}`).map((path) => ({
       url: `${siteConfig.url}${path}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+        changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
     ...categories.map((c) => ({
       url: `${siteConfig.url}${categoryPath(c)}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+        changeFrequency: 'weekly' as const,
       priority: 0.75,
     })),
     ...products.map((p) => ({
       url: `${siteConfig.url}${productPath(p)}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+        changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
   ];

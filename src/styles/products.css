@@ -206,3 +206,44 @@
 .cp-mega .preview .art{overflow:hidden}
 .cp-mega .preview .art img{object-fit:contain;max-width:100%}
 .cp-mega .mega .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* General Lighting and Wires & Cables (part 2) */
+.cp-mega .mega-tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);padding-top:20px}
+.cp-mega .mega-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink-3)}
+.cp-mega .mega-tabs button b{display:block;font-family:var(--head);font-size:16px;font-weight:600;color:var(--ink-2)}
+.cp-mega .mega-tabs button small{display:block;font-size:13px;margin-top:2px}
+.cp-mega .mega-tabs button.on{border-bottom-color:var(--brand);color:var(--brand-ink)}
+.cp-mega .mega-tabs button.on b{color:var(--brand)}
+.cp-mega .mega ul.one{columns:1}
+.cp-mega .mega-dl{display:inline-block;margin-top:16px;font-size:14px;font-weight:600;color:var(--brand-ink);text-decoration:underline}
+.cp-mega .mega-about p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.cp .badges,.cp-mega .badges{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;columns:auto}
+.cp .badges li,.cp-mega .badges li{border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;padding:3px 8px;color:var(--ink-2)}
+.cp .tag.brand{background:var(--wash);color:var(--ink-2)}
+.cp .rcat{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px;margin:0 0 26px}
+.cp .rcat-cover{flex:none;width:120px}
+.cp .rcat-cover img{display:block;width:120px;height:auto;border:1px solid var(--line)}
+.cp .rcat h2{font-size:20px;font-weight:600;margin:0 0 6px}
+.cp .rcat p{margin:0 0 14px;font-size:14.5px;color:var(--ink-2)}
+.cp .rcat .badges{margin:-4px 0 14px}
+@media (max-width:600px){.cp .rcat{flex-direction:column;align-items:flex-start}}
+.cp .rt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cp .rt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.cp .rt th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-3);padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.cp .rt td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cp .rt.codes td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+.cp .layers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cp .layers li{display:flex;gap:10px;border:1px solid var(--line);padding:12px}
+.cp .layers .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.cp .layers b{display:block;font-size:15px;font-weight:600}
+.cp .layers small{display:block;color:var(--ink-3);font-size:13px;line-height:1.45;margin-top:2px}
+.cp .spec-list{max-width:720px}
+.cp .spec-list div{grid-template-columns:34% 66%}
+.cp .prose p{margin:0 0 12px;color:var(--ink-2);max-width:80ch}
+.cp .cat-one{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.cp .cat-thumb{width:150px}
+.cp .cat-thumb .catpages{grid-template-columns:150px}
+.cp .arch-alt{margin:26px 0 0;background:var(--peach);border-left:3px solid var(--brand);padding:14px 18px;font-size:15px}
+.cp .arch-alt a{color:var(--brand-ink);font-weight:600}
+.cp-mega .mega-grid.t-general{grid-template-columns:1.7fr .9fr 290px}
+.cp-mega .mega ul.badges{columns:auto;column-gap:6px;gap:6px}

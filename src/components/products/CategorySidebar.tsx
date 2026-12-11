@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import { categoryPath, groupLabel } from '@/lib/catalog/paths';
+import { HEADINGS } from '@/lib/catalog/headings';
+import { categoryPath } from '@/lib/catalog/paths';
 import type { Category } from '@/lib/catalog/types';
 
 import { MobileCategorySelect } from './MobileCategorySelect';
@@ -19,18 +20,20 @@ export function CategorySidebar({ categories, total, current = null }: Props) {
       <Link href="/products" className={!current ? 'on' : ''}>
         All Products <span className="ct">{total}</span>
       </Link>
-      {(['indoor', 'outdoor'] as const).map((g) => (
-        <div key={g}>
-          <h5>{groupLabel(g)}</h5>
-          {categories
-            .filter((c) => c.group === g)
-            .map((c) => (
+      {HEADINGS.map((h) => {
+        const list = categories.filter(h.match);
+        if (!list.length) return null;
+        return (
+          <div key={h.key}>
+            <h5>{h.label}</h5>
+            {list.map((c) => (
               <Link key={c.slug} href={categoryPath(c)} className={current === c.slug ? 'on' : ''}>
                 {c.title} <span className="ct">{c.count}</span>
               </Link>
             ))}
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </aside>
   );
 }
@@ -39,10 +42,10 @@ export function MobileCategories({ categories, current = null }: Omit<Props, 'to
   return (
     <MobileCategorySelect
       current={current}
-      groups={(['indoor', 'outdoor'] as const).map((g) => ({
-        label: groupLabel(g),
-        options: categories.filter((c) => c.group === g).map((c) => ({ value: categoryPath(c), label: c.title, slug: c.slug })),
-      }))}
+      groups={HEADINGS.map((h) => ({
+        label: h.label,
+        options: categories.filter(h.match).map((c) => ({ value: categoryPath(c), label: c.title, slug: c.slug })),
+      })).filter((g) => g.options.length)}
     />
   );
 }

@@ -8,7 +8,17 @@ import { DistributionIcon, StripIcon } from '@/components/products/icons';
 import { ProductCard } from '@/components/products/ProductCard';
 import { ProductGallery } from '@/components/products/ProductGallery';
 import { QuoteButton } from '@/components/products/QuoteButton';
-import { categoryPath, getCatalog, getProduct, groupLabel, groupPath, productPath } from '@/lib/catalog';
+import { RangeProduct } from '@/components/products/RangeProduct';
+import {
+  categoryPath,
+  getCatalog,
+  getProduct,
+  groupLabel,
+  groupPath,
+  isRangeGroup,
+  productPath,
+  productsRobots,
+} from '@/lib/catalog';
 import {
   cctChips,
   DOC_GROUPS,
@@ -38,6 +48,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { product: slug } = await params;
   const p = await getProduct(slug);
   if (!p) return {};
+  if (isRangeGroup(p.primary.group)) {
+    const wires = p.primary.group === 'wires-and-cables';
+    const title = `${p.name} | ${wires ? 'Tortek Wires & Cables' : 'Clair General Lighting'}`;
+    const description = p.tagline || `${p.name} from the ${wires ? 'Tortek by Clair wires and cables' : 'Clair General Lighting'} range.`;
+    const img = p.photos[0];
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: productPath(p) },
+      robots: productsRobots,
+      openGraph: {
+        title,
+        description,
+        images: img
+          ? [{ url: img.url.startsWith('/') ? `${siteConfig.url}${img.url}` : `${img.url}?w=1200&h=630&fit=fill&bg=ffffff` }]
+          : undefined,
+      },
+    };
+  }
   const s = p.specifications;
   const figures = [s.power, s.efficacy && `${s.efficacy} lm/W`, s.ip, s.cri && `CRI ${s.cri.replace(/ or above/, '+')}`]
     .filter(Boolean)
@@ -47,6 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.name,
     description,
     alternates: { canonical: productPath(p) },
+    robots: productsRobots,
     openGraph: {
       title: `${p.name} | Clair Lighting`,
       description,
@@ -62,6 +92,21 @@ export default async function ProductPage({ params }: Props) {
 
   const { categories, products } = await getCatalog();
   const cat = categories.find((c) => c.slug === p.primary.slug);
+
+  if (isRangeGroup(p.primary.group)) {
+    const picked = p.related
+      .map((r) => products.find((q) => q.slug === r))
+      .filter((q): q is NonNullable<typeof q> => !!q);
+    const siblings = products.filter((q) => q.categories.includes(p.primary.slug) && q.slug !== p.slug);
+    const i0 = products.filter((q) => q.categories.includes(p.primary.slug)).findIndex((q) => q.slug === p.slug);
+    const start = Math.max(0, i0 - 1);
+    const moreRange = siblings
+      .slice(start)
+      .concat(siblings.slice(0, start))
+      .filter((q) => !picked.some((x) => x.slug === q.slug))
+      .slice(0, 4);
+    return <RangeProduct p={p} category={cat} picked={picked} more={moreRange} />;
+  }
   const s = p.specifications;
   const keys = keyFigures(s);
   const cc = cctChips(s);

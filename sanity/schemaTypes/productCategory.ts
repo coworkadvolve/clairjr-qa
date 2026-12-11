@@ -1,6 +1,6 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
-// One document per product category (34: 15 indoor, 19 outdoor).
+// One document per product category: indoor and outdoor (architectural), General Lighting, Wires & Cables.
 export const productCategory = defineType({
   name: 'productCategory',
   title: 'Product category',
@@ -18,12 +18,21 @@ export const productCategory = defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Indoor Lights', value: 'indoor' },
-          { title: 'Outdoor Lights', value: 'outdoor' },
+          { title: 'Indoor Lights (Architectural)', value: 'indoor' },
+          { title: 'Outdoor Lights (Architectural)', value: 'outdoor' },
+          { title: 'General Lighting', value: 'general-lighting' },
+          { title: 'Wires & Cables', value: 'wires-and-cables' },
         ],
         layout: 'radio',
       },
       validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'section',
+      type: 'string',
+      description: 'General Lighting only: which column of the menu the category sits in.',
+      options: { list: ['Lighting', 'Electrical'], layout: 'radio' },
+      hidden: ({ document }) => document?.group !== 'general-lighting',
     }),
     defineField({ name: 'description', type: 'text', rows: 3 }),
     defineField({
@@ -32,6 +41,23 @@ export const productCategory = defineType({
       description: 'Key of the line icon used in the mega menu.',
     }),
     defineField({ name: 'order', type: 'number', description: 'Sort order inside its group.' }),
+    defineField({
+      name: 'architecturalAlternatives',
+      title: 'Architectural alternatives',
+      description:
+        'General Lighting only: "Looking for a specification-grade version?" links to live architectural categories.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            { name: 'title', type: 'string' },
+            { name: 'url', type: 'string' },
+          ],
+        }),
+      ],
+      hidden: ({ document }) => document?.group !== 'general-lighting',
+    }),
   ],
   orderings: [
     {

@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
+import { rangeFieldGroups, rangeFields } from './product-range-fields';
+
 const DOC_TYPES = [
   { title: 'Light output test report (LM-79)', value: 'lm79' },
   { title: 'Colour quality test report (TM-30)', value: 'tm30' },
@@ -27,6 +29,7 @@ export const product = defineType({
     { name: 'specs', title: 'Specifications' },
     { name: 'media', title: 'Media' },
     { name: 'files', title: 'Downloads' },
+    ...rangeFieldGroups,
   ],
   fields: [
     defineField({ name: 'name', type: 'string', group: 'main', validation: (r) => r.required() }),
@@ -187,6 +190,8 @@ export const product = defineType({
         }),
       ],
     }),
+    // General Lighting and Wires & Cables only (hidden on architectural products).
+    ...rangeFields,
   ],
   preview: { select: { title: 'name', subtitle: 'kind', media: 'photos.0' } },
 });

@@ -5,16 +5,31 @@ import path from 'node:path';
 import { sanityFetch } from '@/sanity/client';
 import { projectId } from '@/sanity/env';
 
-import { CATEGORIES_QUERY, PRODUCT_QUERY, SUMMARIES_QUERY } from './queries';
-import type { CatalogImage, Category, CategoryRef, Group, Product, ProductSummary } from './types';
+import { CATEGORIES_QUERY, PRODUCT_QUERY, RANGE_CATALOGUES_QUERY, SUMMARIES_QUERY } from './queries';
+import { localRange } from './range-local';
+import { GROUPS } from './types';
+import type { CatalogImage, Category, CategoryRef, Group, Product, ProductSummary, RangeCatalogue } from './types';
 
 export * from './types';
-export { productPath, categoryPath, groupPath, groupLabel } from './paths';
+export { productPath, categoryPath, groupPath, groupLabel, productsRobots } from './paths';
+export { HEADINGS, GROUP_COPY, TORTEK_ABOUT, TORTEK_BADGES } from './headings';
 
 interface Catalog {
   categories: Category[];
   products: ProductSummary[];
+  catalogues: RangeCatalogue[];
 }
+
+type RawCategory = {
+  slug: string;
+  title: string;
+  group: Group;
+  section?: string | null;
+  architecturalAlternatives?: { title: string; url: string }[] | null;
+  description?: string | null;
+  icon?: string | null;
+  order?: number | null;
+};
 
 /* ------------------------------------------------------------------ */
 /* Local fixture (development only)                                    */
@@ -49,6 +64,21 @@ interface FixtureProduct {
 function fixtureRead<T>(file: string): T {
   return JSON.parse(fs.readFileSync(path.join(FIXTURE_DIR as string, file), 'utf8')) as T;
 }
+const EMPTY_RANGE = {
+  intro: [],
+  featuresTitle: null,
+  keyFigures: [],
+  specList: [],
+  construction: [],
+  itemCodes: null,
+  tables: [],
+  cataloguePage: null,
+  cataloguePdfPage: null,
+  cataloguePageImage: null,
+  datasheetNote: null,
+  related: [],
+} satisfies Partial<Product>;
+
 const fxImg = (p?: string | null): CatalogImage | null => (p ? { url: `/dev-media/${p}` } : null);
 const fxFile = (p?: string | null, bytes?: number) =>
   p ? { url: `/dev-media/${p}`, bytes: bytes ?? null, filename: path.basename(p), ext: path.extname(p).slice(1) } : null;
@@ -91,18 +121,16 @@ function fixtureCatalog(): { catalog: Catalog; full: Map<string, Product> } {
       datasheet: fxFile(p.datasheet),
       documents: (p.documents ?? []).map((d) => ({ type: d.type, label: d.label, file: fxFile(d.localPath, d.bytes) })),
       allCategories: p.categories.map((c) => ref.get(c) as CategoryRef),
+      ...EMPTY_RANGE,
     });
     return summary;
   });
-  return { catalog: { categories: withCounts(cats, products), products }, full };
+  return { catalog: { categories: withCounts(cats, products), products, catalogues: [] }, full };
 }
 
 /* ------------------------------------------------------------------ */
 
-function withCounts(
-  cats: { slug: string; title: string; group: Group; description?: string | null; icon?: string | null; order?: number | null }[],
-  products: ProductSummary[],
-): Category[] {
+function withCounts(cats: RawCategory[], products: ProductSummary[]): Category[] {
   return cats
     .map((c) => {
       const members = products.filter((p) => p.categories.includes(c.slug));
@@ -110,6 +138,8 @@ function withCounts(
         slug: c.slug,
         title: c.title,
         group: c.group,
+        section: c.section ?? null,
+        architecturalAlternatives: c.architecturalAlternatives ?? [],
         description: c.description ?? '',
         icon: c.icon ?? null,
         order: c.order ?? 0,
@@ -117,8 +147,16 @@ function withCounts(
         preview: members.find((p) => p.photo)?.photo ?? null,
       };
     })
-    .sort((a, b) => (a.group === b.group ? a.order - b.order : a.group === 'indoor' ? -1 : 1));
+    .filter((c) => GROUPS.includes(c.group))
+    .sort((a, b) =>
+      a.group === b.group
+        ? sectionRank(a) - sectionRank(b) || a.order - b.order
+        : GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group),
+    );
 }
+
+/** General Lighting lists its Lighting categories before the Electrical ones. */
+const sectionRank = (c: { section?: string | null }) => (c.section === 'Electrical' ? 1 : 0);
 
 let catalogPromise: Promise<Catalog> | null = null;
 let fixture: ReturnType<typeof fixtureCatalog> | null = null;
@@ -130,13 +168,23 @@ export function getCatalog(): Promise<Catalog> {
         fixture = fixture ?? fixtureCatalog();
         return fixture.catalog;
       }
-      if (!projectId) return { categories: [], products: [] };
-      const [cats, products] = await Promise.all([
-        sanityFetch<Parameters<typeof withCounts>[0]>(CATEGORIES_QUERY),
+      if (!projectId) return { categories: [], products: [], catalogues: [] };
+      let [cats, products, catalogues] = await Promise.all([
+        sanityFetch<RawCategory[]>(CATEGORIES_QUERY),
         sanityFetch<ProductSummary[]>(SUMMARIES_QUERY),
+        sanityFetch<RangeCatalogue[]>(RANGE_CATALOGUES_QUERY),
       ]);
-      const valid = products.filter((p) => p.primary && p.primary.slug);
-      return { categories: withCounts(cats, valid), products: valid };
+      // General Lighting and Wires & Cables bundled with the site; anything already in Sanity wins.
+      const extra = localRange();
+      if (extra) {
+        cats = [...cats, ...extra.categories.filter((c) => !cats.some((x) => x.slug === c.slug))];
+        products = [...products, ...extra.products.filter((p) => !products.some((x) => x.slug === p.slug))];
+        catalogues = [...catalogues, ...extra.catalogues.filter((c) => !catalogues.some((x) => x.group === c.group))];
+      }
+      const valid = products
+        .filter((p) => p.primary && p.primary.slug && GROUPS.includes(p.primary.group))
+        .map((p) => ({ ...p, codes: (p.codes ?? []).filter(Boolean) }));
+      return { categories: withCounts(cats, valid), products: valid, catalogues: catalogues.filter((c) => c.file?.url).map((c) => ({ ...c, pages: (c.pages ?? []).filter((x) => x?.url) })) };
     })();
   }
   return catalogPromise;
@@ -153,7 +201,7 @@ export function getProduct(slug: string): Promise<Product | null> {
           fixture = fixture ?? fixtureCatalog();
           return fixture.full.get(slug) ?? null;
         }
-        const p = await sanityFetch<Product | null>(PRODUCT_QUERY, { slug });
+        const p = (await sanityFetch<Product | null>(PRODUCT_QUERY, { slug })) ?? localRange()?.full.get(slug) ?? null;
         if (!p) return null;
         return {
           ...p,
@@ -172,6 +220,19 @@ export function getProduct(slug: string): Promise<Product | null> {
           catalogue: p.catalogue?.url ? p.catalogue : null,
           datasheet: p.datasheet?.url ? p.datasheet : null,
           allCategories: (p.allCategories ?? []).filter(Boolean),
+          intro: p.intro ?? [],
+          featuresTitle: p.featuresTitle ?? null,
+          keyFigures: (p.keyFigures ?? []).filter((k) => k?.value),
+          specList: (p.specList ?? []).filter((r) => r?.label),
+          construction: (p.construction ?? []).filter((c) => c?.layer),
+          itemCodes: p.itemCodes?.rows?.length ? p.itemCodes : null,
+          tables: (p.tables ?? []).filter((t) => t?.rows?.length),
+          cataloguePage: p.cataloguePage ?? null,
+          cataloguePdfPage: p.cataloguePdfPage ?? null,
+          cataloguePageImage: p.cataloguePageImage?.url ? p.cataloguePageImage : null,
+          datasheetNote: p.datasheetNote ?? null,
+          related: (p.related ?? []).filter(Boolean),
+          codes: (p.codes ?? []).filter(Boolean),
         };
       })(),
     );
@@ -186,12 +247,12 @@ export async function getCategory(group: string, slug: string) {
   return { category, products: products.filter((p) => p.categories.includes(slug)) };
 }
 
-/** Compact menu data for the header (server-rendered on every page). */
+/** Compact menu data for the header and footer (server-rendered on every page). */
 export async function getMenu() {
-  const { categories, products } = await getCatalog();
+  const { categories, products, catalogues } = await getCatalog();
   return {
     total: products.length,
-    groups: (['indoor', 'outdoor'] as Group[]).map((g) => ({
+    groups: GROUPS.map((g) => ({
       group: g,
       total: products.filter((p) => p.primary.group === g).length,
       categories: categories
@@ -199,11 +260,13 @@ export async function getMenu() {
         .map((c) => ({
           slug: c.slug,
           title: c.title,
+          section: c.section,
           count: c.count,
           blurb: firstSentence(c.description),
           preview: c.preview?.url ?? null,
         })),
-    })),
+    })).filter((g) => g.categories.length > 0),
+    catalogues: catalogues.map((c) => ({ group: c.group, title: c.title, url: c.file?.url ?? '', bytes: c.file?.bytes ?? null })),
   };
 }
 
