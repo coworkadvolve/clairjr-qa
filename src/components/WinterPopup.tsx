@@ -8,7 +8,6 @@ import s from './WinterPopup.module.css';
 const PDF_URL = '/catalogue/clair-room-heaters.pdf';
 const PDF_NAME = 'Clair-Room-Heaters.pdf';
 const SEEN_KEY = 'clair-winter-popup-seen';
-const DELAY_MS = 1500;
 
 /** Welcome popup for the Blazo fan heater; shows once per browser session. The button downloads the Room Heaters PDF. */
 export function WinterPopup() {
@@ -21,8 +20,7 @@ export function WinterPopup() {
     } catch {
       // Storage blocked: still show it once on this page view.
     }
-    const id = window.setTimeout(() => setOpen(true), DELAY_MS);
-    return () => window.clearTimeout(id);
+    setOpen(true);
   }, []);
 
   const close = useCallback(() => {
