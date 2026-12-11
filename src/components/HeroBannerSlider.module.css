@@ -1,0 +1,436 @@
+/*
+ * Home page banner slider.
+ * Mobile (< 1024px): 1080 x 1920 artwork, sizes in cqw = px / 10.8 of the reference.
+ * Desktop (>= 1024px): 1920 x 800 artwork, sizes = max(px / 19.2 cqw, px * 0.55) so text never gets
+ * too small on narrow laptops, where the banner keeps a 440px minimum height.
+ */
+
+.root {
+  position: relative;
+  overflow: hidden;
+  background: #141012;
+}
+
+.track {
+  display: grid;
+  touch-action: pan-y;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightingSlide { background: #141012; }
+.winterSlide { background: #2a1b12; }
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  overflow: hidden;
+  color: #fff;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-family: Gilroy, system-ui, sans-serif;
+  margin: 0;
+  color: #fff;
+}
+
+.orange { color: #f27823; }
+
+.body {
+  font-family: var(--font-barlow), Barlow, system-ui, sans-serif;
+}
+
+/* ---------- Lighting banner ---------- */
+
+.lt {
+  left: 10.2cqw;
+  right: 10.2cqw;
+  top: 9.6cqw;
+}
+
+.ltEyebrow {
+  font-family: var(--font-barlow), Barlow, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 2.96cqw;
+  line-height: 1.2;
+  color: #f27823;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.ltTitle {
+  margin-top: 5cqw;
+  font-weight: 700;
+  font-size: 7.4cqw;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.ltTitle span { display: block; }
+
+.ltSub {
+  margin-top: 4cqw;
+  font-weight: 400;
+  font-size: 3.52cqw;
+  line-height: 1.26;
+  letter-spacing: 0.01em;
+  color: #f2f2f2;
+}
+
+.ltCtas {
+  margin-top: 7.4cqw;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ltButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35.2cqw;
+  height: 7.4cqw;
+  background: #f27823;
+  color: #fff;
+  font-weight: 600;
+  font-size: 3.33cqw;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s;
+}
+
+.ltButton:hover { background: #d0611a; }
+
+.ltLinks {
+  margin-top: 4.2cqw;
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  font-size: 3.33cqw;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.ltLink {
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  transition: color 0.2s;
+}
+
+.ltLink:hover { color: #f27823; }
+
+.ltDivider {
+  width: 2px;
+  height: 4.8cqw;
+  background: #f27823;
+}
+
+.ltTrust {
+  position: absolute;
+  left: 7.6cqw;
+  right: 5cqw;
+  top: 93%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ltTrustItem {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-weight: 500;
+  font-size: 2.6cqw;
+  line-height: 1.25;
+}
+
+.ltTrustIcon {
+  flex: none;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  color: #f27823;
+}
+
+/* ---------- Winter banner ---------- */
+
+.wt {
+  left: 4cqw;
+  right: 4cqw;
+  top: 28.7cqw;
+  align-items: center;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.wtTitle { font-weight: 800; }
+
+.wtWinter {
+  display: block;
+  font-weight: 700;
+  font-size: 6.5cqw;
+  line-height: 1;
+}
+
+.wtMeet {
+  display: block;
+  margin-top: 2.4cqw;
+  font-size: 10.4cqw;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+}
+
+.wtTagline {
+  margin-top: 3.2cqw;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 3.5cqw;
+  line-height: 1.2;
+}
+
+/* Gap where the products sit on mobile. */
+.wtSpacer { height: 71.4cqw; flex: none; }
+
+.wtCopy {
+  font-weight: 400;
+  font-size: 3.7cqw;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.wtCopy strong {
+  font-weight: 700;
+  font-style: italic;
+  font-size: 4.07cqw;
+}
+
+.wtCopy .amp { font-weight: 400; font-style: normal; }
+
+.wtButton {
+  margin-top: 6.6cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66.3cqw;
+  height: 9.44cqw;
+  border-radius: 1.3cqw;
+  background: #f27823;
+  color: #fff;
+  font-weight: 700;
+  font-size: 4.63cqw;
+  text-shadow: none;
+  transition: background-color 0.2s;
+}
+
+.wtButton:hover { background: #d0611a; }
+
+/* ---------- Controls ---------- */
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.dotActive {
+  width: 24px;
+  background: #f27823;
+}
+
+.arrow {
+  display: none;
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 1024px) {
+  .frame {
+    max-width: none;
+    aspect-ratio: 12 / 5;
+    min-height: 440px;
+  }
+
+  .lightingSlide .bg { object-position: right center; }
+
+  .lt {
+    left: 6.4cqw;
+    right: auto;
+    top: 11.6%;
+  }
+
+  .ltEyebrow { font-size: max(1.25cqw, 13.2px); font-weight: 700; }
+
+  .ltTitle {
+    margin-top: max(2.1cqw, 22px);
+    font-size: max(3.85cqw, 40.7px);
+    line-height: 1;
+  }
+
+  .ltSub {
+    margin-top: max(0.75cqw, 8px);
+    font-size: max(1.5cqw, 16px);
+    line-height: 1.24;
+  }
+
+  .ltCtas {
+    margin-top: max(2cqw, 21px);
+    align-self: flex-start;
+    align-items: flex-start;
+  }
+
+  .ltButton {
+    width: auto;
+    height: max(3.125cqw, 33px);
+    padding: 0 max(1.85cqw, 20px);
+    font-size: max(1.35cqw, 14.3px);
+    margin-left: 0.25cqw;
+  }
+
+  .ltLinks {
+    margin-top: max(1.5cqw, 16px);
+    gap: max(1.95cqw, 21px);
+    font-size: max(1.3cqw, 13.8px);
+    font-weight: 400;
+    margin-left: 0.25cqw;
+  }
+
+  .ltDivider { height: max(2.1cqw, 22px); }
+
+  .ltTrust {
+    left: 6.65cqw;
+    right: auto;
+    top: 91.4%;
+    justify-content: flex-start;
+    gap: max(3.6cqw, 38px);
+  }
+
+  .ltTrustItem {
+    gap: max(1.25cqw, 13px);
+    font-weight: 400;
+    font-size: max(1.04cqw, 11px);
+  }
+
+  .ltTrustIcon {
+    width: max(2.4cqw, 26px);
+    height: max(2.4cqw, 26px);
+  }
+
+  .wt {
+    top: 15.4%;
+    left: 25cqw;
+    right: 25cqw;
+  }
+
+  .wtWinter { font-size: max(3.65cqw, 38.5px); }
+
+  .wtMeet {
+    margin-top: max(0.6cqw, 6px);
+    font-size: max(5.2cqw, 55px);
+  }
+
+  .wtTagline {
+    margin-top: max(1.4cqw, 15px);
+    font-size: max(1.77cqw, 18.7px);
+  }
+
+  .wtSpacer { height: max(3.1cqw, 33px); }
+
+  .wtCopy {
+    font-size: max(1.56cqw, 16.5px);
+    line-height: 1.45;
+  }
+
+  .wtCopy strong { font-size: max(1.67cqw, 17.6px); }
+
+  .wtButton {
+    margin-top: max(3.5cqw, 37px);
+    width: max(26cqw, 275px);
+    height: max(3.65cqw, 38.5px);
+    border-radius: max(0.42cqw, 4.4px);
+    font-size: max(1.77cqw, 18.7px);
+  }
+
+  .dots { bottom: 3.2%; left: auto; right: 3cqw; transform: none; }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.25s, background-color 0.2s;
+  }
+
+  .root:hover .arrow,
+  .arrow:focus-visible { opacity: 1; }
+
+  .arrow:hover { background: #f27823; border-color: #f27823; }
+
+  .prev { left: 14px; }
+  .next { right: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+}
