@@ -11,6 +11,24 @@ import s from './HeroBannerSlider.module.css';
 const AUTOPLAY_MS = 6000;
 const SLIDE_COUNT = 2;
 
+/** "Explore the Winter Range" downloads both winter catalogues. */
+const WINTER_PDFS = [
+  { url: '/catalogue/clair-immersion-rods.pdf', name: 'Clair-Heato-Immersion-Rods.pdf' },
+  { url: '/catalogue/clair-room-heaters.pdf', name: 'Clair-Room-Heaters.pdf' },
+];
+
+/** The link itself downloads the first PDF; this starts the second one just after. */
+function downloadSecondWinterPdf() {
+  window.setTimeout(() => {
+    const a = document.createElement('a');
+    a.href = WINTER_PDFS[1].url;
+    a.download = WINTER_PDFS[1].name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }, 700);
+}
+
 /** Desktop (>= 1024px) and mobile artwork; text and buttons are live HTML on top. */
 function Background({ name, eager }: { name: 'lighting' | 'winter'; eager: boolean }) {
   return (
@@ -117,9 +135,14 @@ function WinterBanner() {
           <br />
           for comfortable warmth.
         </p>
-        <Link href={routes.contact} className={`${s.body} ${s.wtButton}`}>
+        <a
+          href={WINTER_PDFS[0].url}
+          download={WINTER_PDFS[0].name}
+          className={`${s.body} ${s.wtButton}`}
+          onClick={downloadSecondWinterPdf}
+        >
           Explore the Winter Range
-        </Link>
+        </a>
       </div>
     </div>
   );
