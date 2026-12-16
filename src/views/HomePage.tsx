@@ -13,6 +13,8 @@ import { routes } from '@/lib/routes';
 import type { Catalogue, Testimonial } from '@/lib/content-types';
 import type { BlogPost } from '@/lib/blog';
 import { BlogCard } from '@/components/BlogCard';
+import { HeroBannerSlider } from '@/components/HeroBannerSlider';
+import { WinterPopup } from '@/components/WinterPopup';
 
 // Featured Products section on the home page; set to false to hide it.
 const SHOW_FEATURED_PRODUCTS = true;
@@ -47,79 +49,8 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
 
   return (
     <div>
-      <section className="relative bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[linear-gradient(30deg,#f5821f_12%,transparent_12.5%,transparent_87%,#f5821f_87.5%,#f5821f),linear-gradient(150deg,#f5821f_12%,transparent_12.5%,transparent_87%,#f5821f_87.5%,#f5821f),linear-gradient(30deg,#f5821f_12%,transparent_12.5%,transparent_87%,#f5821f_87.5%,#f5821f),linear-gradient(150deg,#f5821f_12%,transparent_12.5%,transparent_87%,#f5821f_87.5%,#f5821f)] bg-[length:80px_140px] bg-[position:0_0,0_0,40px_70px,40px_70px]"></div>
-        </div>
-
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl relative z-10">
-          <div className="py-20 md:py-32 lg:py-40">
-            <div className="max-w-4xl">
-              <div className="inline-block mb-6 px-4 py-2 bg-brand-orange/20 border border-brand-orange/30 backdrop-blur-sm">
-                <span className="text-brand-orange font-medium text-sm tracking-wide">
-                  SINCE 2006 • TRUSTED BY INDUSTRY LEADERS
-                </span>
-              </div>
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight animate-slide-up">
-                India's Trusted Lighting{' '}
-                <span className="text-brand-orange">Manufacturing</span> Partner
-              </h1>
-
-              <p className="text-xl md:text-2xl text-neutral-300 mb-8 leading-relaxed max-w-3xl">
-                For distributors, retailers, architects, project consultants and OEM buyers.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                <Link href={routes.products}>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="group !bg-brand-orange hover:!bg-brand-orange-dark"
-                  >
-                    Explore Products
-                    <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-                  </Button>
-                </Link>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-fit sm:w-auto bg-white/5 border-white/30 text-white hover:bg-white hover:text-neutral-900 hover:!text-neutral-900"
-                  onClick={() => setCataloguePopupOpen(true)}
-                >
-                  Download Catalogue
-                </Button>
-                <Link href={routes.franchise}>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="bg-white/5 border-white/30 text-white hover:bg-white hover:text-neutral-900 hover:!text-neutral-900"
-                  >
-                    Become a Distributor
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap gap-8 text-sm">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="text-brand-orange" size={20} />
-                  <span>ISO 9001 Certified</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="text-brand-orange" size={20} />
-                  <span>50,000+ Installations</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="text-brand-orange" size={20} />
-                  <span>In-house R&D and Testing</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
-      </section>
+      <HeroBannerSlider onDownloadCatalogue={() => setCataloguePopupOpen(true)} />
+      <WinterPopup />
 
       <Section background="white">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
