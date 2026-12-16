@@ -97,7 +97,7 @@
 .cp .grp-h h2{margin:0;font-size:26px;font-weight:600}
 .cp .grp-h span{color:var(--ink-3);font-size:14px}
 .cp .pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;background:#fff;border:1px solid var(--line);padding:28px}
-@media (max-width:860px){.cp .pd{grid-template-columns:1fr;padding:16px;gap:22px}}
+@media (max-width:860px){.cp .pd{grid-template-columns:minmax(0,1fr);padding:16px;gap:22px}}
 .cp .gal .main{aspect-ratio:1/1;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .cp .gal .main img{width:100%;height:100%;object-fit:contain}
 .cp .gal .main svg{width:60%;height:auto}
