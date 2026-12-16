@@ -104,24 +104,13 @@ export function AboutPage({ content }: AboutPageProps) {
             </div>
           </div>
 
-          <div className="relative pb-6 lg:pb-0">
+          <div className="relative">
             <div className="overflow-hidden bg-white">
               <img
                 src={content.storyImage}
                 alt="Clair lighting and electrical products"
                 className="block h-auto w-full object-contain"
               />
-            </div>
-            <div className="absolute bottom-0 left-4 border border-neutral-100 bg-white p-4 shadow-xl md:p-6 lg:-bottom-6 lg:-left-6">
-              <div className="flex items-center gap-3">
-                <Award className="text-brand-orange" size={32} />
-                <div>
-                  <div className="text-2xl font-bold text-neutral-900">
-                    {content.storyBadgeTitle}
-                  </div>
-                  <div className="text-sm text-neutral-600">{content.storyBadgeText}</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

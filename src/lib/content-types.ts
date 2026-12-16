@@ -138,7 +138,7 @@ export const defaultAboutPage: AboutPageContent = {
     { value: '500+', label: 'Corporate clients served' },
     { value: '100+', label: 'Years of JG Group legacy' },
   ],
-  storyTitle: 'From focused LED lighting to a complete electrical ecosystem.',
+  storyTitle: 'An Electrical Ecosystem Powering India Forward',
   storyParagraphs: [
     'Clair began with a clear belief: modern spaces need electrical solutions that are reliable, efficient and built for everyday performance.',
     'What started as a focused LED lighting business has grown into a wider electrical solutions brand serving homes, commercial spaces, industries, institutions and infrastructure projects.',
