@@ -1,8 +1,8 @@
 /*
  * Home page banner slider.
  * Mobile (< 1024px): 1080 x 1920 artwork, sizes in cqw = px / 10.8 of the reference.
- * Desktop (>= 1024px): 1920 x 800 artwork, sizes = max(px / 19.2 cqw, px * 0.55) so text never gets
- * too small on narrow laptops, where the banner keeps a 440px minimum height.
+ * Desktop (>= 1024px): 1920 x 800 artwork. Sizes are in --u (= 2.4cqh, see .frame below): the banner
+ * is 12:5 with a 440px minimum height, capped to the screen height under the header.
  */
 
 .root {
@@ -295,10 +295,23 @@
 /* ---------- Desktop ---------- */
 
 @media (min-width: 1024px) {
+  /* The root is the width reference for the banner height below. */
+  .root { container-type: inline-size; }
+
+  /*
+   * Height: the 12:5 banner (min 440px, as before), but never taller than the screen
+   * below the sticky header (--hero-offset, measured in HeroBannerSlider.tsx), so the
+   * buttons stay in view on short or very wide screens. 360px floor for tiny windows.
+   * Everything inside is sized in --u = 1/100 of the 12:5 width that fits this height,
+   * so on screens where the full banner fits nothing changes; on shorter ones the text
+   * scales down with the banner and the artwork is cropped top and bottom (cover).
+   */
   .frame {
     max-width: none;
-    aspect-ratio: 12 / 5;
-    min-height: 440px;
+    aspect-ratio: auto;
+    container-type: size;
+    height: max(360px, min(max(440px, 100cqw / 2.4), calc(100svh - var(--hero-offset, 116px))));
+    --u: 2.4cqh;
   }
 
   .lightingSlide .bg { object-position: right center; }
@@ -309,61 +322,61 @@
     top: 11.6%;
   }
 
-  .ltEyebrow { font-size: max(1.25cqw, 13.2px); font-weight: 700; }
+  .ltEyebrow { font-size: calc(1.25 * var(--u)); font-weight: 700; }
 
   .ltTitle {
-    margin-top: max(2.1cqw, 22px);
-    font-size: max(3.85cqw, 40.7px);
+    margin-top: calc(2.1 * var(--u));
+    font-size: calc(3.85 * var(--u));
     line-height: 1;
   }
 
   .ltSub {
-    margin-top: max(0.75cqw, 8px);
-    font-size: max(1.5cqw, 16px);
+    margin-top: calc(0.75 * var(--u));
+    font-size: calc(1.5 * var(--u));
     line-height: 1.24;
   }
 
   .ltCtas {
-    margin-top: max(2cqw, 21px);
+    margin-top: calc(2 * var(--u));
     align-self: flex-start;
     align-items: flex-start;
   }
 
   .ltButton {
     width: auto;
-    height: max(3.125cqw, 33px);
-    padding: 0 max(1.85cqw, 20px);
-    font-size: max(1.35cqw, 14.3px);
+    height: calc(3.125 * var(--u));
+    padding: 0 calc(1.85 * var(--u));
+    font-size: calc(1.35 * var(--u));
     margin-left: 0.25cqw;
   }
 
   .ltLinks {
-    margin-top: max(1.5cqw, 16px);
-    gap: max(1.95cqw, 21px);
-    font-size: max(1.3cqw, 13.8px);
+    margin-top: calc(1.5 * var(--u));
+    gap: calc(1.95 * var(--u));
+    font-size: calc(1.3 * var(--u));
     font-weight: 400;
     margin-left: 0.25cqw;
   }
 
-  .ltDivider { height: max(2.1cqw, 22px); }
+  .ltDivider { height: calc(2.1 * var(--u)); }
 
   .ltTrust {
     left: 6.65cqw;
     right: auto;
     top: 91.4%;
     justify-content: flex-start;
-    gap: max(3.6cqw, 38px);
+    gap: calc(3.6 * var(--u));
   }
 
   .ltTrustItem {
-    gap: max(1.25cqw, 13px);
+    gap: calc(1.25 * var(--u));
     font-weight: 400;
-    font-size: max(1.04cqw, 11px);
+    font-size: calc(1.04 * var(--u));
   }
 
   .ltTrustIcon {
-    width: max(2.4cqw, 26px);
-    height: max(2.4cqw, 26px);
+    width: calc(2.4 * var(--u));
+    height: calc(2.4 * var(--u));
   }
 
   .wt {
@@ -372,33 +385,33 @@
     right: 25cqw;
   }
 
-  .wtWinter { font-size: max(3.65cqw, 38.5px); }
+  .wtWinter { font-size: calc(3.65 * var(--u)); }
 
   .wtMeet {
-    margin-top: max(0.6cqw, 6px);
-    font-size: max(5.2cqw, 55px);
+    margin-top: calc(0.6 * var(--u));
+    font-size: calc(5.2 * var(--u));
   }
 
   .wtTagline {
-    margin-top: max(1.4cqw, 15px);
-    font-size: max(1.77cqw, 18.7px);
+    margin-top: calc(1.4 * var(--u));
+    font-size: calc(1.77 * var(--u));
   }
 
-  .wtSpacer { height: max(3.1cqw, 33px); }
+  .wtSpacer { height: calc(3.1 * var(--u)); }
 
   .wtCopy {
-    font-size: max(1.56cqw, 16.5px);
+    font-size: calc(1.56 * var(--u));
     line-height: 1.45;
   }
 
-  .wtCopy strong { font-size: max(1.67cqw, 17.6px); }
+  .wtCopy strong { font-size: calc(1.67 * var(--u)); }
 
   .wtButton {
-    margin-top: max(3.5cqw, 37px);
-    width: max(26cqw, 275px);
-    height: max(3.65cqw, 38.5px);
-    border-radius: max(0.42cqw, 4.4px);
-    font-size: max(1.77cqw, 18.7px);
+    margin-top: calc(3.5 * var(--u));
+    width: calc(26 * var(--u));
+    height: calc(3.65 * var(--u));
+    border-radius: calc(0.42 * var(--u));
+    font-size: calc(1.77 * var(--u));
   }
 
   .dots { bottom: 3.2%; left: auto; right: 3cqw; transform: none; }

@@ -154,6 +154,7 @@ export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue:
   const [paused, setPaused] = useState(false);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const touchX = useRef<number | null>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
 
   const go = useCallback((next: number) => setIndex((next + SLIDE_COUNT) % SLIDE_COUNT), []);
 
@@ -165,6 +166,19 @@ export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue:
       else el.setAttribute('inert', '');
     });
   }, [index]);
+
+  // The desktop banner is capped to the screen height below the sticky header (see the CSS module);
+  // measure the header so the cap stays right if its height changes (116px is the CSS fallback).
+  useEffect(() => {
+    const header = document.querySelector('header');
+    const root = rootRef.current;
+    if (!header || !root) return;
+    const update = () => root.style.setProperty('--hero-offset', `${header.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -182,6 +196,7 @@ export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue:
 
   return (
     <section
+      ref={rootRef}
       className={s.root}
       aria-roledescription="carousel"
       aria-label="Featured"
