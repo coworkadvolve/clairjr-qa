@@ -112,7 +112,7 @@ function ImmersionBanner() {
         <p className={`${s.body} ${s.wtSub}`}>Explore Clair Heato &amp; Heato Pro</p>
         <div className={s.wtSpacer} aria-hidden="true" />
         <a href={IMMERSION_PDF.url} download={IMMERSION_PDF.name} className={`${s.body} ${s.wtButton}`}>
-          Shop for Clair Immersion Rods
+          Explore The Winter Range
         </a>
         <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>
       </div>
@@ -136,7 +136,7 @@ function HeaterBanner() {
         </p>
         <div className={s.wtSpacer} aria-hidden="true" />
         <a href={HEATER_PDF.url} download={HEATER_PDF.name} className={`${s.body} ${s.wtButton}`}>
-          Explore The Range
+          Discover The Winter Comfort
         </a>
         <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>
       </div>

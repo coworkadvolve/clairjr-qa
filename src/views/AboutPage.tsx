@@ -128,8 +128,8 @@ export function AboutPage({ content }: AboutPageProps) {
           <div className="relative">
             <div className="overflow-hidden bg-white">
               <img
-                src="/about/our-story-grid.webp"
-                alt="J.G. Group: lighting, global trade, hospitality, real estate and solar"
+                src="/about/jg-group-mumbai.webp"
+                alt="Mumbai: the Bandra-Worli Sea Link and the Marine Drive skyline"
                 className="block h-auto w-full object-contain"
                 loading="lazy"
                 decoding="async"
