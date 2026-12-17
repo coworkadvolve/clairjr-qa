@@ -59,6 +59,12 @@ const iconMap = {
   sun: Sun,
 } satisfies Record<AboutPageIcon, ComponentType<LucideProps>>;
 
+const JG_GROUP_PARAGRAPHS = [
+  'Clair Electronics Pvt. Ltd. is part of the J.G. Group, a well-established industrial conglomerate with a legacy spanning over 117 years.',
+  'Founded in 1909, J.G. Group has cultivated a diversified presence across manufacturing, import and export, hospitality, real estate and other sectors, serving private, public and social-sector institutions.',
+  'For Clair Electronics Pvt. Ltd., this long-standing foundation brings generations of enterprise, experience and values as the company continues to consistently evolve with India’s electrical needs.',
+];
+
 export function AboutPage({ content }: AboutPageProps) {
   return (
     <div>
@@ -116,14 +122,14 @@ export function AboutPage({ content }: AboutPageProps) {
         </div>
       </Section>
 
-      {/* Same story content as above, mirrored: image on the left, text on the right, white background. */}
+      {/* J.G. Group legacy: image on the left, text on the right, white background. */}
       <Section background="white">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="relative">
             <div className="overflow-hidden bg-white">
               <img
                 src="/about/our-story-grid.webp"
-                alt="Clair lighting, global reach, interior and building lighting, and solar solutions"
+                alt="J.G. Group: lighting, global trade, hospitality, real estate and solar"
                 className="block h-auto w-full object-contain"
                 loading="lazy"
                 decoding="async"
@@ -132,11 +138,14 @@ export function AboutPage({ content }: AboutPageProps) {
           </div>
 
           <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange md:text-sm">
+              The J.G. Group
+            </p>
             <h2 className="mb-6 text-[1.875rem] font-bold leading-tight text-neutral-900 md:text-[2.5rem]">
-              {content.storyTitle}
+              A century-strong legacy
             </h2>
             <div className="space-y-4 text-base leading-relaxed text-neutral-700">
-              {content.storyParagraphs.map((paragraph) => (
+              {JG_GROUP_PARAGRAPHS.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
