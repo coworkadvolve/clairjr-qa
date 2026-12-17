@@ -138,7 +138,7 @@ export function AboutPage({ content }: AboutPageProps) {
           </div>
 
           <div>
-            <p className="mb-0 text-[32px] font-bold uppercase tracking-[1px] text-brand-orange">
+            <p className="mb-0 text-[40px] font-bold uppercase tracking-[1px] text-brand-orange">
               The J.G. Group
             </p>
             <h2 className="mb-6 text-[24px] font-semibold leading-tight text-neutral-900">
