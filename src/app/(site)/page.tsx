@@ -1,3 +1,4 @@
+import { SiteCertifications } from '@/components/SiteCertifications';
 import { HomePage, type FeaturedProduct } from '@/views/HomePage';
 import contentService from '@/lib/content';
 import { getCatalog, productPath } from '@/lib/catalog';
@@ -52,11 +53,14 @@ export default async function Page() {
       catalogues={catalogues}
       blogPosts={blogPosts}
       faqSection={
-        <FaqSection
-          faqs={generalFaqs(siteSettings, catalog.categories)}
-          path="/"
-          intro="Quick answers about Clair Electronics, our lighting range and how to work with us."
-        />
+        <>
+          <SiteCertifications />
+          <FaqSection
+            faqs={generalFaqs(siteSettings, catalog.categories)}
+            path="/"
+            intro="Quick answers about Clair Electronics, our lighting range and how to work with us."
+          />
+        </>
       }
     />
   );

@@ -1,3 +1,4 @@
+import { SiteCertifications } from '@/components/SiteCertifications';
 import { ContactPage } from '@/views/ContactPage';
 import contentService from '@/lib/content';
 import { JsonLd, localBusinessJsonLd } from '@/lib/seo/jsonld';
@@ -12,6 +13,7 @@ export default async function Page() {
     <>
       <JsonLd data={localBusinessJsonLd(siteSettings)} />
       <ContactPage />
+      <SiteCertifications />
     </>
   );
 }

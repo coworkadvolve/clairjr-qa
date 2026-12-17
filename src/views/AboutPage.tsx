@@ -13,6 +13,7 @@ import {
 import type { ComponentType } from 'react';
 import { Section } from '../components/Section';
 import { Button } from '../components/Button';
+import { CertificationsSection } from '../components/CertificationsSection';
 import { routes } from '@/lib/routes';
 import type { AboutPageContent, AboutPageIcon } from '@/lib/content-types';
 
@@ -346,28 +347,11 @@ export function AboutPage({ content }: AboutPageProps) {
         </div>
       </section>
 
-      <Section background="white">
-        <div className="mb-10 text-center md:mb-16">
-          <h2 className="mb-4 text-[1.875rem] font-bold leading-tight text-neutral-900 md:text-[2.5rem]">
-            {content.certificationsTitle}
-          </h2>
-          <p className="mx-auto max-w-3xl text-base text-neutral-600">
-            {content.certificationsSubtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-          {content.certifications.map((certification) => (
-            <div
-              key={certification}
-              className="border border-neutral-200 bg-neutral-50 p-4 text-center md:p-6"
-            >
-              <Award className="mx-auto mb-3 text-brand-orange" size={40} />
-              <div className="font-semibold text-neutral-900">{certification}</div>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <CertificationsSection
+        title={content.certificationsTitle}
+        subtitle={content.certificationsSubtitle}
+        certifications={content.certifications}
+      />
 
       <section className="bg-brand-orange py-16 text-white md:py-24">
         <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
