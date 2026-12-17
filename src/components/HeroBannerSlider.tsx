@@ -41,7 +41,7 @@ function Background({ name, eager }: { name: 'lighting' | 'immersion' | 'heater'
 function LightingBanner({ onDownloadCatalogue }: { onDownloadCatalogue: () => void }) {
   return (
     <div className={s.frame}>
-      <Background name="lighting" eager />
+      <Background name="lighting" eager={false} />
       <div className={`${s.content} ${s.lt}`}>
         <p className={s.ltEyebrow}>Since 2006 • Trusted by industry leaders</p>
         <h1 className={`${s.heading} ${s.ltTitle}`}>
@@ -102,7 +102,7 @@ function LightingBanner({ onDownloadCatalogue }: { onDownloadCatalogue: () => vo
 function ImmersionBanner() {
   return (
     <div className={s.frame}>
-      <Background name="immersion" eager={false} />
+      <Background name="immersion" eager />
       <div className={`${s.content} ${s.wt} ${s.im}`}>
         <h2 className={`${s.heading} ${s.wtTitle}`}>
           <span>Hot water,</span>
@@ -144,7 +144,7 @@ function HeaterBanner() {
   );
 }
 
-/** Home page hero: Lighting banner first, then Immersion Rods, then Room Heaters; auto-advances, pauses on hover or focus. */
+/** Home page hero: Immersion Rods banner first, then Room Heaters, then Lighting; auto-advances, pauses on hover or focus. */
 export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue: () => void }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -186,9 +186,9 @@ export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue:
   }, [index, paused]);
 
   const slides = [
-    { key: 'lighting', label: 'India’s trusted lighting manufacturing partner', cls: s.lightingSlide, node: <LightingBanner onDownloadCatalogue={onDownloadCatalogue} /> },
     { key: 'immersion', label: 'Clair Heato and Heato Pro immersion rods', cls: s.winterSlide, node: <ImmersionBanner /> },
     { key: 'heater', label: 'Clair room heaters for winter days', cls: s.winterSlide, node: <HeaterBanner /> },
+    { key: 'lighting', label: 'India’s trusted lighting manufacturing partner', cls: s.lightingSlide, node: <LightingBanner onDownloadCatalogue={onDownloadCatalogue} /> },
   ];
 
   return (
