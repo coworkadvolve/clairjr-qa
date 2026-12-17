@@ -188,77 +188,85 @@
   color: #f27823;
 }
 
-/* ---------- Winter banner ---------- */
+/* ---------- Winter banners (Immersion Rods, Room Heaters) ---------- */
 
 .wt {
   left: 4cqw;
   right: 4cqw;
-  top: 28.7cqw;
   align-items: center;
   text-align: center;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
 }
 
-.wtTitle { font-weight: 800; }
+.im { top: 21.9cqw; }
+.ht { top: 21.45cqw; }
 
-.wtWinter {
-  display: block;
+.wtTitle {
   font-weight: 700;
-  font-size: 6.5cqw;
+  text-transform: uppercase;
   line-height: 1;
-}
-
-.wtMeet {
-  display: block;
-  margin-top: 2.4cqw;
-  font-size: 10.4cqw;
-  line-height: 0.95;
   letter-spacing: -0.005em;
 }
 
-.wtTagline {
-  margin-top: 3.2cqw;
-  font-weight: 700;
-  font-style: italic;
-  font-size: 3.5cqw;
-  line-height: 1.2;
+.wtTitle span { display: block; }
+
+.imTitle { font-size: 8.36cqw; }
+
+.htTitle {
+  font-size: 10.5cqw;
+  line-height: 1.035;
 }
 
-/* Gap where the products sit on mobile. */
-.wtSpacer { height: 71.4cqw; flex: none; }
-
-.wtCopy {
+.wtSub {
+  margin-top: 1.8cqw;
   font-weight: 400;
-  font-size: 3.7cqw;
-  line-height: 1.55;
-  letter-spacing: 0.01em;
+  font-size: 4.62cqw;
+  line-height: 1.22;
+  letter-spacing: 0.005em;
 }
 
-.wtCopy strong {
-  font-weight: 700;
-  font-style: italic;
-  font-size: 4.07cqw;
-}
+.htSub { margin-top: 1.3cqw; font-size: 5.45cqw; line-height: 1.1; }
 
-.wtCopy .amp { font-weight: 400; font-style: normal; }
+/* Gap where the product sits on mobile. */
+.wtSpacer { flex: none; height: 85.4cqw; }
+.ht .wtSpacer { height: 80.9cqw; }
 
 .wtButton {
-  margin-top: 6.6cqw;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 66.3cqw;
-  height: 9.44cqw;
-  border-radius: 1.3cqw;
+  white-space: nowrap;
+  border-radius: 1.5cqw;
   background: #f27823;
   color: #fff;
-  font-weight: 700;
-  font-size: 4.63cqw;
+  font-weight: 600;
   text-shadow: none;
   transition: background-color 0.2s;
 }
 
 .wtButton:hover { background: #d0611a; }
+
+.imButton {
+  width: 67.8cqw;
+  height: 8.7cqw;
+  font-size: 4.7cqw;
+}
+
+.htButton {
+  width: 51.9cqw;
+  height: 10.1cqw;
+  font-size: 5.5cqw;
+}
+
+.wtTagline {
+  margin-top: 3cqw;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 4.95cqw;
+  line-height: 1.2;
+}
+
+.ht .wtTagline { margin-top: 4cqw; }
 
 /* ---------- Controls ---------- */
 
@@ -379,39 +387,44 @@
     height: calc(2.4 * var(--u));
   }
 
+  /* Desktop: one left-aligned column on the empty left side of the artwork. */
   .wt {
-    top: 15.4%;
-    left: 25cqw;
-    right: 25cqw;
+    left: 6.4cqw;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    align-items: flex-start;
+    text-align: left;
   }
 
-  .wtWinter { font-size: calc(3.65 * var(--u)); }
-
-  .wtMeet {
-    margin-top: calc(0.6 * var(--u));
-    font-size: calc(5.2 * var(--u));
+  .imTitle,
+  .htTitle {
+    font-size: calc(4.3 * var(--u));
+    line-height: 1.02;
   }
 
-  .wtTagline {
+  .wtSub,
+  .htSub {
     margin-top: calc(1.4 * var(--u));
-    font-size: calc(1.77 * var(--u));
+    font-size: calc(1.9 * var(--u));
   }
 
-  .wtSpacer { height: calc(3.1 * var(--u)); }
+  .wtSpacer,
+  .ht .wtSpacer { height: calc(3.2 * var(--u)); }
 
-  .wtCopy {
-    font-size: calc(1.56 * var(--u));
-    line-height: 1.45;
-  }
-
-  .wtCopy strong { font-size: calc(1.67 * var(--u)); }
-
-  .wtButton {
-    margin-top: calc(3.5 * var(--u));
-    width: calc(26 * var(--u));
-    height: calc(3.65 * var(--u));
+  .imButton,
+  .htButton {
+    width: auto;
+    height: calc(3.6 * var(--u));
+    padding: 0 calc(1.6 * var(--u));
     border-radius: calc(0.42 * var(--u));
-    font-size: calc(1.77 * var(--u));
+    font-size: calc(1.7 * var(--u));
+  }
+
+  .wtTagline,
+  .ht .wtTagline {
+    margin-top: calc(2.2 * var(--u));
+    font-size: calc(1.8 * var(--u));
   }
 
   .dots { bottom: 3.2%; left: auto; right: 3cqw; transform: none; }

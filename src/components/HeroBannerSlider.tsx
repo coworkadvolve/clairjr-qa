@@ -9,28 +9,14 @@ import { routes } from '@/lib/routes';
 import s from './HeroBannerSlider.module.css';
 
 const AUTOPLAY_MS = 6000;
-const SLIDE_COUNT = 2;
+const SLIDE_COUNT = 3;
 
-/** "Explore the Winter Range" downloads both winter catalogues. */
-const WINTER_PDFS = [
-  { url: '/catalogue/clair-immersion-rods.pdf', name: 'Clair-Heato-Immersion-Rods.pdf' },
-  { url: '/catalogue/clair-room-heaters.pdf', name: 'Clair-Room-Heaters.pdf' },
-];
-
-/** The link itself downloads the first PDF; this starts the second one just after. */
-function downloadSecondWinterPdf() {
-  window.setTimeout(() => {
-    const a = document.createElement('a');
-    a.href = WINTER_PDFS[1].url;
-    a.download = WINTER_PDFS[1].name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }, 700);
-}
+/** Winter product catalogues: each winter banner's button downloads its own PDF. */
+const IMMERSION_PDF = { url: '/catalogue/clair-immersion-rods.pdf', name: 'Clair-Heato-Immersion-Rods.pdf' };
+const HEATER_PDF = { url: '/catalogue/clair-room-heaters.pdf', name: 'Clair-Room-Heaters.pdf' };
 
 /** Desktop (>= 1024px) and mobile artwork; text and buttons are live HTML on top. */
-function Background({ name, eager }: { name: 'lighting' | 'winter'; eager: boolean }) {
+function Background({ name, eager }: { name: 'lighting' | 'immersion' | 'heater'; eager: boolean }) {
   return (
     <picture>
       <source
@@ -113,42 +99,52 @@ function LightingBanner({ onDownloadCatalogue }: { onDownloadCatalogue: () => vo
   );
 }
 
-function WinterBanner() {
+function ImmersionBanner() {
   return (
     <div className={s.frame}>
-      <Background name="winter" eager={false} />
-      <div className={`${s.content} ${s.wt}`}>
-        <h2 className={`${s.heading} ${s.wtTitle}`}>
-          <span className={s.wtWinter}>Winter,</span>
-          <span className={s.wtMeet}>
-            MEET <span className={s.orange}>CLAIR</span>
-          </span>
+      <Background name="immersion" eager={false} />
+      <div className={`${s.content} ${s.wt} ${s.im}`}>
+        <h2 className={`${s.heading} ${s.wtTitle} ${s.imTitle}`}>
+          <span>Hot water,</span>
+          <span>right when you</span>
+          <span>need it.</span>
         </h2>
-        <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>
+        <p className={`${s.body} ${s.wtSub}`}>Explore Clair Heato &amp; Heato Pro</p>
         <div className={s.wtSpacer} aria-hidden="true" />
-        <p className={`${s.body} ${s.wtCopy}`}>
-          Exclusive range of
-          <br />
-          <strong>
-            Immersion Rods <span className={s.amp}>&amp;</span> Room Heaters
-          </strong>
-          <br />
-          for comfortable warmth.
-        </p>
-        <a
-          href={WINTER_PDFS[0].url}
-          download={WINTER_PDFS[0].name}
-          className={`${s.body} ${s.wtButton}`}
-          onClick={downloadSecondWinterPdf}
-        >
-          Explore the Winter Range
+        <a href={IMMERSION_PDF.url} download={IMMERSION_PDF.name} className={`${s.body} ${s.wtButton} ${s.imButton}`}>
+          Shop for Clair Immersion Rods
         </a>
+        <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>
       </div>
     </div>
   );
 }
 
-/** Home page hero: Lighting banner first, then Winter; auto-advances, pauses on hover or focus. */
+function HeaterBanner() {
+  return (
+    <div className={s.frame}>
+      <Background name="heater" eager={false} />
+      <div className={`${s.content} ${s.wt} ${s.ht}`}>
+        <h2 className={`${s.heading} ${s.wtTitle} ${s.htTitle}`}>
+          <span>Switch on</span>
+          <span>the warmth</span>
+        </h2>
+        <p className={`${s.body} ${s.wtSub} ${s.htSub}`}>
+          Clair Room Heaters
+          <br />
+          for winter days
+        </p>
+        <div className={s.wtSpacer} aria-hidden="true" />
+        <a href={HEATER_PDF.url} download={HEATER_PDF.name} className={`${s.body} ${s.wtButton} ${s.htButton}`}>
+          Explore The Range
+        </a>
+        <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>
+      </div>
+    </div>
+  );
+}
+
+/** Home page hero: Lighting banner first, then Immersion Rods, then Room Heaters; auto-advances, pauses on hover or focus. */
 export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue: () => void }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -191,7 +187,8 @@ export function HeroBannerSlider({ onDownloadCatalogue }: { onDownloadCatalogue:
 
   const slides = [
     { key: 'lighting', label: 'India’s trusted lighting manufacturing partner', cls: s.lightingSlide, node: <LightingBanner onDownloadCatalogue={onDownloadCatalogue} /> },
-    { key: 'winter', label: 'Winter range: immersion rods and room heaters', cls: s.winterSlide, node: <WinterBanner /> },
+    { key: 'immersion', label: 'Clair Heato and Heato Pro immersion rods', cls: s.winterSlide, node: <ImmersionBanner /> },
+    { key: 'heater', label: 'Clair room heaters for winter days', cls: s.winterSlide, node: <HeaterBanner /> },
   ];
 
   return (
