@@ -104,14 +104,14 @@ function ImmersionBanner() {
     <div className={s.frame}>
       <Background name="immersion" eager={false} />
       <div className={`${s.content} ${s.wt} ${s.im}`}>
-        <h2 className={`${s.heading} ${s.wtTitle} ${s.imTitle}`}>
+        <h2 className={`${s.heading} ${s.wtTitle}`}>
           <span>Hot water,</span>
           <span>right when you</span>
           <span>need it.</span>
         </h2>
         <p className={`${s.body} ${s.wtSub}`}>Explore Clair Heato &amp; Heato Pro</p>
         <div className={s.wtSpacer} aria-hidden="true" />
-        <a href={IMMERSION_PDF.url} download={IMMERSION_PDF.name} className={`${s.body} ${s.wtButton} ${s.imButton}`}>
+        <a href={IMMERSION_PDF.url} download={IMMERSION_PDF.name} className={`${s.body} ${s.wtButton}`}>
           Shop for Clair Immersion Rods
         </a>
         <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>
@@ -125,7 +125,7 @@ function HeaterBanner() {
     <div className={s.frame}>
       <Background name="heater" eager={false} />
       <div className={`${s.content} ${s.wt} ${s.ht}`}>
-        <h2 className={`${s.heading} ${s.wtTitle} ${s.htTitle}`}>
+        <h2 className={`${s.heading} ${s.wtTitle}`}>
           <span>Switch on</span>
           <span>the warmth</span>
         </h2>
@@ -135,7 +135,7 @@ function HeaterBanner() {
           for winter days
         </p>
         <div className={s.wtSpacer} aria-hidden="true" />
-        <a href={HEATER_PDF.url} download={HEATER_PDF.name} className={`${s.body} ${s.wtButton} ${s.htButton}`}>
+        <a href={HEATER_PDF.url} download={HEATER_PDF.name} className={`${s.body} ${s.wtButton}`}>
           Explore The Range
         </a>
         <p className={`${s.body} ${s.wtTagline}`}>Clair Ka Bharosa, Warmth Hamesha!</p>

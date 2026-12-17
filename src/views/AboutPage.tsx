@@ -116,6 +116,34 @@ export function AboutPage({ content }: AboutPageProps) {
         </div>
       </Section>
 
+      {/* Same story content as above, mirrored: image on the left, text on the right, white background. */}
+      <Section background="white">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative">
+            <div className="overflow-hidden bg-white">
+              <img
+                src="/about/our-story-grid.webp"
+                alt="Clair lighting, global reach, interior and building lighting, and solar solutions"
+                className="block h-auto w-full object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div>
+            <h2 className="mb-6 text-[1.875rem] font-bold leading-tight text-neutral-900 md:text-[2.5rem]">
+              {content.storyTitle}
+            </h2>
+            <div className="space-y-4 text-base leading-relaxed text-neutral-700">
+              {content.storyParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section background="white">
         <div className="mb-10 text-center md:mb-16">
           <h2 className="mb-4 text-[1.875rem] font-bold leading-tight text-neutral-900 md:text-[2.5rem]">

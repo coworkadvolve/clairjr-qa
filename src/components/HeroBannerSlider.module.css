@@ -201,21 +201,16 @@
 .im { top: 21.9cqw; }
 .ht { top: 21.45cqw; }
 
+/* Title size and button style match the Lighting banner (.ltTitle, .ltButton). */
 .wtTitle {
   font-weight: 700;
+  font-size: 7.4cqw;
   text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: -0.005em;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
 }
 
 .wtTitle span { display: block; }
-
-.imTitle { font-size: 8.36cqw; }
-
-.htTitle {
-  font-size: 10.5cqw;
-  line-height: 1.035;
-}
 
 .wtSub {
   margin-top: 1.8cqw;
@@ -228,35 +223,27 @@
 .htSub { margin-top: 1.3cqw; font-size: 5.45cqw; line-height: 1.1; }
 
 /* Gap where the product sits on mobile. */
-.wtSpacer { flex: none; height: 85.4cqw; }
-.ht .wtSpacer { height: 80.9cqw; }
+.wtSpacer { flex: none; height: 87.8cqw; }
+.ht .wtSpacer { height: 88.4cqw; }
 
 .wtButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  border-radius: 1.5cqw;
+  min-width: 35.2cqw;
+  height: 7.4cqw;
+  padding: 0 5cqw;
   background: #f27823;
   color: #fff;
   font-weight: 600;
+  font-size: 3.33cqw;
+  letter-spacing: 0.01em;
   text-shadow: none;
   transition: background-color 0.2s;
 }
 
 .wtButton:hover { background: #d0611a; }
-
-.imButton {
-  width: 67.8cqw;
-  height: 8.7cqw;
-  font-size: 4.7cqw;
-}
-
-.htButton {
-  width: 51.9cqw;
-  height: 10.1cqw;
-  font-size: 5.5cqw;
-}
 
 .wtTagline {
   margin-top: 3cqw;
@@ -397,10 +384,9 @@
     text-align: left;
   }
 
-  .imTitle,
-  .htTitle {
-    font-size: calc(4.3 * var(--u));
-    line-height: 1.02;
+  .wtTitle {
+    font-size: calc(3.85 * var(--u));
+    line-height: 1;
   }
 
   .wtSub,
@@ -412,13 +398,11 @@
   .wtSpacer,
   .ht .wtSpacer { height: calc(3.2 * var(--u)); }
 
-  .imButton,
-  .htButton {
-    width: auto;
-    height: calc(3.6 * var(--u));
-    padding: 0 calc(1.6 * var(--u));
-    border-radius: calc(0.42 * var(--u));
-    font-size: calc(1.7 * var(--u));
+  .wtButton {
+    min-width: 0;
+    height: calc(3.125 * var(--u));
+    padding: 0 calc(1.85 * var(--u));
+    font-size: calc(1.35 * var(--u));
   }
 
   .wtTagline,
