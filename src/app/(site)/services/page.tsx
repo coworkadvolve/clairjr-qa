@@ -5,10 +5,5 @@ import { pageMetadata } from '@/lib/seo/metadata';
 export const metadata = pageMetadata.services;
 
 export default function Page() {
-  return (
-    <>
-      <ServicesPage />
-      <SiteCertifications />
-    </>
-  );
+  return <ServicesPage certificationsSection={<SiteCertifications />} />;
 }

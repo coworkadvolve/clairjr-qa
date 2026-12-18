@@ -8,10 +8,5 @@ export const metadata = pageMetadata.catalogue;
 export default async function Page() {
   const catalogues = await contentService.getCatalogues();
 
-  return (
-    <>
-      <CataloguePage catalogues={catalogues} />
-      <SiteCertifications />
-    </>
-  );
+  return <CataloguePage catalogues={catalogues} certificationsSection={<SiteCertifications />} />;
 }

@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { Lightbulb, Settings, Wrench, Phone, CheckCircle2, FileText } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Section } from '../components/Section';
 import { Button } from '../components/Button';
 import { routes } from '@/lib/routes';
 
-export function ServicesPage() {
+/** certificationsSection is shown just above the "Ready to Get Started?" block. */
+export function ServicesPage({ certificationsSection }: { certificationsSection?: ReactNode } = {}) {
   const services = [
     {
       icon: Lightbulb,
@@ -177,6 +179,8 @@ export function ServicesPage() {
           </div>
         </div>
       </Section>
+
+      {certificationsSection}
 
       <Section background="dark">
         <div className="text-center max-w-3xl mx-auto">

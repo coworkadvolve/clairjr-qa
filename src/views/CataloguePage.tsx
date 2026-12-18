@@ -7,12 +7,15 @@ import { Button } from '../components/Button';
 import { handleCatalogueDownload } from '../lib/catalogues';
 import { routes } from '@/lib/routes';
 import type { Catalogue } from '@/lib/content-types';
+import type { ReactNode } from 'react';
 
 interface CataloguePageProps {
   catalogues: Catalogue[];
+  /** Shown just above the "Need More Information?" block. */
+  certificationsSection?: ReactNode;
 }
 
-export function CataloguePage({ catalogues }: CataloguePageProps) {
+export function CataloguePage({ catalogues, certificationsSection }: CataloguePageProps) {
   return (
     <div>
       <section className="bg-neutral-900 text-white py-20">
@@ -78,6 +81,8 @@ export function CataloguePage({ catalogues }: CataloguePageProps) {
           )}
         </div>
       </Section>
+
+      {certificationsSection}
 
       <Section background="white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
