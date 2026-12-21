@@ -5,14 +5,20 @@ type CertificationsSectionProps = {
   title: string;
   subtitle: string;
   certifications: string[];
+  /** Tighter spacing and the About page's title size. */
+  compact?: boolean;
 };
 
 /** "Certifications & Standards" block from the About page, shared by the other site pages. */
-export function CertificationsSection({ title, subtitle, certifications }: CertificationsSectionProps) {
+export function CertificationsSection({ title, subtitle, certifications, compact = false }: CertificationsSectionProps) {
   return (
-    <Section background="white">
-      <div className="mb-10 text-center md:mb-16">
-        <h2 className="mb-4 text-[1.875rem] font-bold leading-tight text-neutral-900 md:text-[2.5rem]">
+    <Section background="white" paddingClassName={compact ? 'py-10 md:py-16' : undefined}>
+      <div className={compact ? 'mb-8 text-center md:mb-12' : 'mb-10 text-center md:mb-16'}>
+        <h2
+          className={`mb-4 font-bold leading-tight text-neutral-900 md:text-[2.5rem] ${
+            compact ? 'text-[1.75rem]' : 'text-[1.875rem]'
+          }`}
+        >
           {title}
         </h2>
         <p className="mx-auto max-w-3xl text-base text-neutral-600">{subtitle}</p>

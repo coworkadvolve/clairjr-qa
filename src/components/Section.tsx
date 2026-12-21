@@ -5,13 +5,16 @@ interface SectionProps {
   className?: string;
   background?: 'white' | 'gray' | 'dark';
   noPadding?: boolean;
+  /** Replaces the default vertical padding (py-16 md:py-24). */
+  paddingClassName?: string;
 }
 
 export function Section({
   children,
   className = '',
   background = 'white',
-  noPadding = false
+  noPadding = false,
+  paddingClassName,
 }: SectionProps) {
   const backgrounds = {
     white: 'bg-white',
@@ -19,7 +22,7 @@ export function Section({
     dark: 'bg-neutral-900 text-white'
   };
 
-  const padding = noPadding ? '' : 'py-16 md:py-24';
+  const padding = noPadding ? '' : paddingClassName ?? 'py-16 md:py-24';
 
   return (
     <section className={`${backgrounds[background]} ${padding} ${className}`}>
