@@ -15,6 +15,8 @@ import type { BlogPost } from '@/lib/blog';
 import { BlogCard } from '@/components/BlogCard';
 import { HeroBannerSlider } from '@/components/HeroBannerSlider';
 import { WinterPopup } from '@/components/WinterPopup';
+import { CardCarousel } from '@/components/CardCarousel';
+import { CARD_TITLE, DESC, SECTION_PY, TITLE } from '@/lib/ui';
 
 // Featured Products section on the home page; set to false to hide it.
 const SHOW_FEATURED_PRODUCTS = true;
@@ -38,6 +40,13 @@ interface HomePageProps {
   faqSection?: ReactNode;
 }
 
+const HOME_STATS = [
+  { value: '20+', label: 'Years of Lighting Expertise' },
+  { value: '50K+', label: 'Projects Completed' },
+  { value: '500+', label: 'Channel Partners' },
+  { value: '7M+', label: 'Units Annual Manufacturing Capacity' },
+];
+
 export function HomePage({ initialProducts, testimonials, catalogues, blogPosts, faqSection }: HomePageProps) {
   const router = useRouter();
   const [quotePopupOpen, setQuotePopupOpen] = useState(false);
@@ -52,38 +61,36 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
       <HeroBannerSlider onDownloadCatalogue={() => setCataloguePopupOpen(true)} />
       <WinterPopup />
 
-      <Section background="white">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold text-brand-orange mb-2">20+</div>
-            <div className="text-neutral-600 font-medium">Years of Lighting Expertise</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold text-brand-orange mb-2">50K+</div>
-            <div className="text-neutral-600 font-medium">Projects Completed</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold text-brand-orange mb-2">500+</div>
-            <div className="text-neutral-600 font-medium">Channel Partners</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold text-brand-orange mb-2">7M+</div>
-            <div className="text-neutral-600 font-medium">Units Annual Manufacturing Capacity</div>
-          </div>
+      <Section background="white" paddingClassName="py-6 md:py-10">
+        <div className="grid grid-cols-2 md:grid-cols-4">
+          {HOME_STATS.map((stat, index) => {
+            const dividers = [
+              index % 2 === 0 ? 'border-r' : '',
+              index < 2 ? 'border-b' : '',
+              index < HOME_STATS.length - 1 ? 'md:border-r' : 'md:border-r-0',
+              'md:border-b-0',
+            ].join(' ');
+            return (
+              <div key={stat.value} className={`border-neutral-200 px-2 py-5 text-center md:py-2 ${dividers}`}>
+                <div className="mb-1 text-2xl font-bold text-brand-orange sm:text-3xl md:text-4xl">{stat.value}</div>
+                <div className="text-sm font-medium text-neutral-600 md:text-base">{stat.label}</div>
+              </div>
+            );
+          })}
         </div>
       </Section>
 
-      <Section background="gray">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-neutral-900">
+            <h2 className={`mb-3 md:mb-6 text-neutral-900 ${TITLE}`}>
               Why Industry Leaders Choose Clair
             </h2>
-            <p className="text-lg text-neutral-600 mb-8 leading-relaxed">
+            <p className={`mb-6 md:mb-8 text-neutral-600 ${DESC}`}>
               With over 20 years of experience, we've become the preferred lighting partner for businesses that demand excellence, reliability, and innovation.
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-3 md:space-y-4">
               {[
                 'In-house Manufacturing',
                 'Automated SMT Production',
@@ -98,7 +105,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
                     <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-lg text-neutral-900">{item}</h3>
+                    <h3 className="font-semibold text-base text-neutral-900 md:text-lg">{item}</h3>
                   </div>
                 </div>
               ))}
@@ -110,12 +117,12 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
               <img
                 src={products[0]?.image_url || '/WELL glass light.webp'}
                 alt="Quality lighting"
-                className="w-full h-full object-contain p-12"
+                className="w-full h-full object-contain p-8 md:p-12"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-white p-6 shadow-xl border border-neutral-100">
+            <div className="absolute -bottom-4 left-3 md:-bottom-6 md:-left-6 bg-white p-4 md:p-6 shadow-xl border border-neutral-100">
               <div className="flex items-center gap-3">
-                <TrendingUp className="text-brand-orange" size={32} />
+                <TrendingUp className="text-brand-orange" size={28} />
                 <div>
                   <div className="text-2xl font-bold text-neutral-900">80%</div>
                   <div className="text-sm text-neutral-600">Energy Savings</div>
@@ -126,17 +133,17 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
         </div>
       </Section>
 
-      <Section background="white">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">
+      <Section background="white" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             Industries We Serve
           </h2>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+          <p className={`text-neutral-600 max-w-3xl mx-auto ${DESC}`}>
             Trusted lighting solutions across multiple sectors
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
           {[
             {
               title: 'Residential',
@@ -162,7 +169,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
             <Link 
               href={routes.products}
               key={index} 
-              className="relative group overflow-hidden rounded-xl h-[400px] cursor-pointer block"
+              className="relative group overflow-hidden rounded-xl h-[200px] sm:h-[280px] md:h-[400px] cursor-pointer block"
             >
               <div 
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
@@ -171,18 +178,18 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
               
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
               
-              <div className="absolute inset-0 p-6 flex flex-col justify-end">
+              <div className="absolute inset-0 p-3 sm:p-6 flex flex-col justify-end">
                 <div className="flex justify-between items-end">
                   <div>
                     <p className="text-white/70 text-[10px] font-semibold tracking-[0.2em] mb-1.5 uppercase">
                       / Industry
                     </p>
-                    <h3 className="text-xl font-bold text-white uppercase tracking-wider">
+                    <h3 className="text-sm sm:text-xl font-bold text-white uppercase tracking-wider">
                       {industry.title}
                     </h3>
                   </div>
                   
-                  <div className="w-10 h-10 flex-shrink-0 ml-4 rounded-full bg-[#f26c4f] flex items-center justify-center transform group-hover:scale-110 transition-transform">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 ml-2 sm:ml-4 rounded-full bg-[#f26c4f] flex items-center justify-center transform group-hover:scale-110 transition-transform">
                     <ArrowRight className="text-white" size={18} />
                   </div>
                 </div>
@@ -193,12 +200,12 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
       </Section>
 
       {SHOW_FEATURED_PRODUCTS && (
-      <Section background="gray">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-neutral-900">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             Featured Products
           </h2>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+          <p className={`text-neutral-600 max-w-3xl mx-auto ${DESC}`}>
             Discover our premium range of lighting solutions designed for performance, efficiency, and longevity.
           </p>
         </div>
@@ -229,7 +236,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
           </div>
         )}
 
-        <div className="text-center mt-12">
+        <div className="text-center mt-8 md:mt-12">
           <Link href={routes.products}>
             <Button
               variant="secondary"
@@ -243,17 +250,17 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
       )}
 
 
-      <Section background="white" className="overflow-x-clip">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-neutral-900">
+      <Section background="white" className="overflow-x-clip" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-4 md:mb-8">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             Dealer Network
           </h2>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+          <p className={`text-neutral-600 max-w-3xl mx-auto ${DESC}`}>
             Trusted by leading dealers and distributors across India
           </p>
         </div>
 
-        <div className="relative overflow-hidden py-10 w-[100vw] left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+        <div className="relative overflow-hidden py-4 md:py-8 w-[100vw] left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
           <style dangerouslySetInnerHTML={{ __html: `
             @keyframes marquee {
               0% { transform: translateX(0); }
@@ -288,11 +295,11 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
             // Row 4
             ["dom_Angelique International logo.png","dom_Dilip Buildcon Limited Logo.png","dom_Gentari Renewables.webp","dom_IMFA Logo.png","dom_JSW Logo.jpg","dom_Nelion Export logo.jpg","dom_Protonix-Logo-1024x262.png","dom_Sunflag Steel.png","dom_Ztric Logo.jpg","exp_Fura Gems Logo.png","exp_Keryas Paper Logo.webp","exp_Rawabi_Logo.png","exp_Rwanda Agriculture board.jpg","exp_The Phongsubthavy logo.png","Picture12.png","Picture16.png","Picture2.png","Picture23.png","Picture27.jpg","Picture30.png","Picture4.png","Picture8.png"]
           ].map((row, rowIndex) => (
-            <div key={rowIndex} className="flex mb-8 overflow-hidden w-full">
-              <div className={`flex gap-16 items-center px-8 ${rowIndex % 2 === 0 ? 'animate-marquee' : 'animate-marquee-reverse'}`}>
+            <div key={rowIndex} className="flex mb-4 md:mb-8 overflow-hidden w-full">
+              <div className={`flex gap-8 md:gap-16 items-center px-4 md:px-8 ${rowIndex % 2 === 0 ? 'animate-marquee' : 'animate-marquee-reverse'}`}>
                 {/* Double the row items for seamless looping */}
                 {[...row, ...row].map((logo, index) => (
-                  <div key={index} className="flex-shrink-0 w-32 h-24 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                  <div key={index} className="flex-shrink-0 w-24 h-14 md:w-32 md:h-24 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
                     <img 
                       src={`/dealers/${logo}`} 
                       alt="Dealer Logo" 
@@ -307,17 +314,17 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
       </Section>
 
 
-      <Section background="white">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="bg-gradient-to-br from-brand-orange to-brand-orange-dark text-white p-12 rounded-lg">
-            <Download className="mb-6" size={48} />
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="bg-gradient-to-br from-brand-orange to-brand-orange-dark text-white p-6 md:p-12 rounded-lg">
+            <Download className="mb-4 md:mb-6 h-9 w-9 md:h-12 md:w-12" />
+            <h2 className={`mb-3 md:mb-4 ${TITLE}`}>
               Download Product Catalogue
             </h2>
-            <p className="text-xl mb-8 text-white/90">
+            <p className={`mb-6 md:mb-8 text-white/90 ${DESC}`}>
               Explore our complete range of lighting solutions with detailed specifications, applications, and technical data.
             </p>
-            <ul className="space-y-3 mb-8">
+            <ul className="space-y-2 md:space-y-3 mb-6 md:mb-8">
               {[
                 'Complete product specifications',
                 'Technical drawings and dimensions',
@@ -334,7 +341,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
             <Button
               variant="outline"
               size="lg"
-              className="bg-white border-white text-brand-orange hover:bg-brand-orange hover:text-white hover:border-brand-orange shadow-lg"
+              className="w-full justify-center whitespace-nowrap !px-5 !text-base sm:w-auto md:!px-8 md:!text-lg bg-white border-white text-brand-orange hover:bg-brand-orange hover:text-white hover:border-brand-orange shadow-lg"
               onClick={() => setCataloguePopupOpen(true)}
             >
               <Download className="mr-2" size={20} />
@@ -343,7 +350,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
           </div>
 
           <div>
-            <h3 className="text-2xl font-bold mb-6 text-neutral-900">What's Inside?</h3>
+            <h3 className={`mb-4 md:mb-6 font-bold ${CARD_TITLE}`}>What's Inside?</h3>
             <div className="space-y-4">
               {[
                 {
@@ -374,41 +381,41 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
       </Section>
 
       {blogPosts.length > 0 && (
-        <Section background="gray">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <Section background="white" paddingClassName={SECTION_PY}>
+          <div className="mb-8 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end md:gap-6">
             <div>
-              <p className="mb-3 font-semibold uppercase tracking-[0.18em] text-brand-orange">Clair Insights</p>
-              <h2 className="text-3xl font-bold text-neutral-900 md:text-4xl">Latest lighting guides</h2>
-              <p className="mt-3 max-w-2xl text-lg text-neutral-600">Practical thinking to help you plan efficient, comfortable and dependable lighting.</p>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand-orange md:mb-3 md:text-base">Clair Insights</p>
+              <h2 className={`text-neutral-900 ${TITLE}`}>Latest lighting guides</h2>
+              <p className={`mt-3 max-w-2xl text-neutral-600 ${DESC}`}>Practical thinking to help you plan efficient, comfortable and dependable lighting.</p>
             </div>
             <Link href={routes.blog} className="inline-flex items-center gap-2 font-semibold text-brand-orange">View all articles <ArrowRight size={18} /></Link>
           </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.map((post) => <BlogCard key={post.id} post={post} />)}
-          </div>
+          <CardCarousel label="Latest lighting guides">
+            {blogPosts.map((post) => <BlogCard key={post.id} post={post} compact />)}
+          </CardCarousel>
         </Section>
       )}
 
-      <Section background="gray">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             What Our Clients Say
           </h2>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+          <p className={`text-neutral-600 max-w-3xl mx-auto ${DESC}`}>
             Trusted by leading organizations across industries
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <CardCarousel label="What our clients say">
           {testimonials.map((testimonial) => (
-            <div key={testimonial.id} className="bg-white p-8 border border-neutral-200 shadow-sm">
-              <div className="flex gap-1 mb-4">
+            <div key={testimonial.id} className="flex w-full flex-col bg-white p-5 md:p-8 border border-neutral-200 shadow-sm">
+              <div className="flex gap-1 mb-3 md:mb-4">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
                   <Star key={i} className="text-brand-orange fill-brand-orange" size={18} />
                 ))}
               </div>
-              <Quote className="text-brand-orange/20 mb-4" size={32} />
-              <p className="text-neutral-700 mb-6 leading-relaxed">{testimonial.content}</p>
+              <Quote className="text-brand-orange/20 mb-3 md:mb-4" size={28} />
+              <p className={`flex-1 text-neutral-700 mb-5 md:mb-6 ${DESC}`}>{testimonial.content}</p>
               <div className="border-t border-neutral-200 pt-4">
                 <div className="font-semibold text-neutral-900">{testimonial.name}</div>
                 <div className="text-sm text-neutral-600">{testimonial.title}</div>
@@ -416,20 +423,20 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
               </div>
             </div>
           ))}
-        </div>
+        </CardCarousel>
       </Section>
 
       {faqSection}
 
-      <Section background="dark" className="!pb-8 md:!pb-12">
+      <Section background="dark" paddingClassName="pt-10 pb-8 md:pt-16 md:pb-12">
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className={`mb-4 md:mb-6 ${TITLE}`}>
             Ready to Transform Your Space?
           </h2>
-          <p className="text-xl text-neutral-400 mb-8">
+          <p className={`mb-6 md:mb-8 text-neutral-400 md:text-lg ${DESC}`}>
             Get in touch with our lighting experts for a customized solution tailored to your needs.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link href={routes.contact}>
               <Button
                 variant="primary"

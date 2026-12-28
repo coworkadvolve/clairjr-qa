@@ -14,7 +14,8 @@ import type { ComponentType } from 'react';
 import { Section } from '../components/Section';
 import { Button } from '../components/Button';
 import { CertificationsSection } from '../components/CertificationsSection';
-import { SolutionsCarousel } from '../components/SolutionsCarousel';
+import { CardCarousel } from '../components/CardCarousel';
+import { CARD_TITLE, SECTION_PY, TITLE } from '@/lib/ui';
 import { routes } from '@/lib/routes';
 import type { AboutPageContent, AboutPageIcon } from '@/lib/content-types';
 
@@ -66,11 +67,6 @@ const JG_GROUP_PARAGRAPHS = [
   'Founded in 1909, JG Group has cultivated a diversified presence across manufacturing, import and export, hospitality, real estate and other sectors, serving private, public and social-sector institutions.',
   'For Clair Electronics Pvt. Ltd., this long-standing foundation brings generations of enterprise, experience and values as the company continues to consistently evolve with India’s electrical needs.',
 ];
-
-/** One vertical rhythm and one title size for every section on this page. */
-const SECTION_PY = 'py-10 md:py-16';
-const TITLE = 'text-[1.75rem] font-bold leading-tight md:text-[2.5rem]';
-const CARD_TITLE = 'text-xl font-semibold leading-tight text-neutral-900 md:text-2xl';
 
 export function AboutPage({ content }: AboutPageProps) {
   const statCount = content.stats.length;
@@ -168,7 +164,7 @@ export function AboutPage({ content }: AboutPageProps) {
           <p className="mx-auto max-w-3xl text-base text-neutral-600">{content.solutionsSubtitle}</p>
         </div>
 
-        <SolutionsCarousel label={content.solutionsTitle}>
+        <CardCarousel label={content.solutionsTitle}>
           {content.solutions.map((solution) => {
             const Icon = iconMap[solution.icon] || Lightbulb;
 
@@ -198,7 +194,7 @@ export function AboutPage({ content }: AboutPageProps) {
               </div>
             );
           })}
-        </SolutionsCarousel>
+        </CardCarousel>
       </Section>
 
       <section className="bg-white py-10 md:py-16">
@@ -304,7 +300,7 @@ export function AboutPage({ content }: AboutPageProps) {
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange md:mb-4 md:text-sm">
                     {leader.role}
                   </p>
-                  <h3 className="mb-3 text-2xl font-bold leading-tight text-neutral-900 md:mb-5 md:text-[2rem]">{leader.name}</h3>
+                  <h3 className="mb-2 text-xl font-bold leading-tight text-neutral-900 md:mb-5 md:text-[2rem]">{leader.name}</h3>
                   <div className="space-y-4 text-base leading-relaxed">
                     {leader.description.split('\n\n').map((paragraph, paragraphIndex) => (
                       <p

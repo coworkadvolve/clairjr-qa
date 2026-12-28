@@ -1,4 +1,5 @@
 import { Section } from './Section';
+import { DESC, SECTION_PY, TITLE } from '@/lib/ui';
 import { JsonLd, faqPageJsonLd } from '@/lib/seo/jsonld';
 import type { Faq } from '@/lib/seo/faqs';
 
@@ -25,18 +26,18 @@ export function FaqSection({
   if (!faqs.length) return null;
 
   return (
-    <Section background={background}>
+    <Section background={background} paddingClassName={SECTION_PY}>
       <JsonLd data={faqPageJsonLd(faqs, path)} />
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-10 md:mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">{title}</h2>
-          {intro && <p className="text-lg text-neutral-600">{intro}</p>}
+        <div className="text-center mb-6 md:mb-10">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>{title}</h2>
+          {intro && <p className={`text-neutral-600 ${DESC}`}>{intro}</p>}
         </div>
         <div className="divide-y divide-neutral-200 border-y border-neutral-200">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-left text-lg font-semibold text-neutral-900 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-lg font-semibold">{faq.question}</h3>
+            <details key={faq.question} className="group py-4 md:py-5">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 md:gap-6 text-left text-base md:text-lg font-semibold text-neutral-900 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-base font-semibold md:text-lg">{faq.question}</h3>
                 <span
                   aria-hidden="true"
                   className="mt-1 text-2xl leading-none text-brand-orange transition-transform group-open:rotate-45"
@@ -44,7 +45,7 @@ export function FaqSection({
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-neutral-600 leading-relaxed">{faq.answer}</p>
+              <p className={`mt-2 md:mt-3 text-neutral-600 ${DESC}`}>{faq.answer}</p>
             </details>
           ))}
         </div>

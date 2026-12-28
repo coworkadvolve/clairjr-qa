@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Section } from '../components/Section';
 import { Button } from '../components/Button';
 import { routes } from '@/lib/routes';
+import { CARD_TITLE, DESC, HERO_PY, SECTION_PY, TITLE } from '@/lib/ui';
 
 /** certificationsSection is shown just above the "Ready to Get Started?" block. */
 export function ServicesPage({ certificationsSection }: { certificationsSection?: ReactNode } = {}) {
@@ -60,54 +61,54 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
 
   return (
     <div>
-      <section className="bg-neutral-900 text-white py-20">
+      <section className={`bg-neutral-900 text-white ${HERO_PY}`}>
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Services</h1>
-          <p className="text-xl text-neutral-300 max-w-3xl">
+          <h1 className={`mb-3 ${TITLE}`}>Our Services</h1>
+          <p className={`text-neutral-300 max-w-3xl ${DESC}`}>
             Comprehensive lighting solutions from design to deployment and beyond. We're with you every step of the way.
           </p>
         </div>
       </section>
 
-      <Section background="white">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             What We Offer
           </h2>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+          <p className={`text-neutral-600 max-w-3xl mx-auto ${DESC}`}>
             End-to-end lighting services tailored to your business needs
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
           {services.map((service, index) => (
-            <div key={index} className="bg-neutral-50 p-8 border border-neutral-200 hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-brand-orange/10 rounded-full flex items-center justify-center mb-6">
-                <service.icon className="text-brand-orange" size={32} />
+            <div key={index} className="bg-white p-5 md:p-8 border border-neutral-200 hover:shadow-lg transition-shadow">
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-brand-orange/10 rounded-full flex items-center justify-center mb-4 md:mb-6">
+                <service.icon className="text-brand-orange" size={28} />
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-neutral-900">{service.title}</h3>
-              <p className="text-neutral-700 leading-relaxed">{service.description}</p>
+              <h3 className={`mb-2 md:mb-4 ${CARD_TITLE}`}>{service.title}</h3>
+              <p className={`text-neutral-700 ${DESC}`}>{service.description}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section background="gray">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">
+      <Section background="white" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             Our Process
           </h2>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+          <p className={`text-neutral-600 max-w-3xl mx-auto ${DESC}`}>
             A streamlined approach to delivering exceptional results
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-6 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1">
           {processSteps.map((step, index) => (
             <div key={index} className="relative">
-              <div className="bg-white p-6 border border-neutral-200 text-center h-full">
-                <div className="text-5xl font-bold text-brand-orange/20 mb-4">{step.number}</div>
-                <h3 className="text-lg font-semibold mb-3 text-neutral-900">{step.title}</h3>
+              <div className="bg-neutral-50 p-4 md:p-6 border border-neutral-200 text-center h-full">
+                <div className="text-4xl md:text-5xl font-bold text-brand-orange/20 mb-2 md:mb-4">{step.number}</div>
+                <h3 className="text-lg font-semibold mb-2 md:mb-3 text-neutral-900">{step.title}</h3>
                 <p className="text-sm text-neutral-600">{step.description}</p>
               </div>
               {index < processSteps.length - 1 && (
@@ -118,13 +119,13 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
         </div>
       </Section>
 
-      <Section background="white">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-neutral-900">
+            <h2 className={`mb-5 md:mb-6 text-neutral-900 ${TITLE}`}>
               Why Choose Our Services?
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 md:space-y-4">
               {[
                 'Experienced team with 18+ years in the industry',
                 'ISO 9001 certified quality management systems',
@@ -136,16 +137,16 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
               ].map((benefit, index) => (
                 <div key={index} className="flex items-start gap-3">
                   <CheckCircle2 className="text-brand-orange flex-shrink-0 mt-1" size={20} />
-                  <span className="text-neutral-700">{benefit}</span>
+                  <span className={`text-neutral-700 ${DESC}`}>{benefit}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-neutral-50 p-8 border border-neutral-200">
-            <div className="text-center mb-6">
-              <FileText className="text-brand-orange mx-auto mb-4" size={48} />
-              <h3 className="text-2xl font-bold mb-2 text-neutral-900">Request a Service Quote</h3>
+          <div className="bg-white p-5 md:p-8 border border-neutral-200">
+            <div className="text-center mb-5 md:mb-6">
+              <FileText className="text-brand-orange mx-auto mb-3 md:mb-4 h-10 w-10 md:h-12 md:w-12" />
+              <h3 className={`mb-2 font-bold ${CARD_TITLE}`}>Request a Service Quote</h3>
               <p className="text-neutral-600">Get a customized quote for your project</p>
             </div>
 
@@ -182,12 +183,12 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
 
       {certificationsSection}
 
-      <Section background="dark">
+      <Section background="dark" paddingClassName={SECTION_PY}>
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className={`mb-4 md:mb-6 ${TITLE}`}>
             Ready to Get Started?
           </h2>
-          <p className="text-xl text-neutral-400 mb-8">
+          <p className={`mb-6 md:mb-8 text-neutral-400 md:text-lg ${DESC}`}>
             Let's discuss how our services can transform your lighting infrastructure.
           </p>
           <Link href={routes.contact}>

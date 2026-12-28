@@ -3,7 +3,7 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-interface SolutionsCarouselProps {
+interface CardCarouselProps {
   children: ReactNode;
   label: string;
 }
@@ -12,7 +12,7 @@ interface SolutionsCarouselProps {
  * Horizontal card carousel: swipe or use the arrows. One card per view on phones (with the next one
  * peeking in), two on tablets, three on desktop. Arrows hide when every card already fits.
  */
-export function SolutionsCarousel({ children, label }: SolutionsCarouselProps) {
+export function CardCarousel({ children, label }: CardCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -57,7 +57,7 @@ export function SolutionsCarousel({ children, label }: SolutionsCarouselProps) {
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {Children.map(children, (child) => (
-          <div className="flex shrink-0 basis-[86%] snap-start sm:basis-[60%] md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
+          <div className="flex shrink-0 basis-[86%] snap-start [&>*]:w-full sm:basis-[60%] md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
             {child}
           </div>
         ))}

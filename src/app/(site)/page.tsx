@@ -54,10 +54,11 @@ export default async function Page() {
       blogPosts={blogPosts}
       faqSection={
         <>
-          <SiteCertifications />
+          <SiteCertifications compact />
           <FaqSection
             faqs={generalFaqs(siteSettings, catalog.categories)}
             path="/"
+            background="gray"
             intro="Quick answers about Clair Electronics, our lighting range and how to work with us."
           />
         </>
