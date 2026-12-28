@@ -17,11 +17,13 @@ const HEATER_PDF = { url: '/catalogue/clair-room-heaters.pdf', name: 'Clair-Room
 
 /** Desktop (>= 1024px) and mobile artwork; text and buttons are live HTML on top. */
 function Background({ name, eager }: { name: 'lighting' | 'immersion' | 'heater'; eager: boolean }) {
+  // Lighting desktop art was re-exported without its painted line (now drawn in CSS); new name so browsers don't reuse the old cached file.
+  const desktopFile = name === 'lighting' ? 'lighting-desktop-v2' : `${name}-desktop`;
   return (
     <picture>
       <source
         media="(min-width: 1024px)"
-        srcSet={`/banners/${name}-desktop-1280.webp 1280w, /banners/${name}-desktop-1920.webp 1920w`}
+        srcSet={`/banners/${desktopFile}-1280.webp 1280w, /banners/${desktopFile}-1920.webp 1920w`}
         sizes="100vw"
       />
       <img
