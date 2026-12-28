@@ -247,3 +247,41 @@
 .cp .arch-alt a{color:var(--brand-ink);font-weight:600}
 .cp-mega .mega-grid.t-general{grid-template-columns:1.7fr .9fr 290px}
 .cp-mega .mega ul.badges{columns:auto;column-gap:6px;gap:6px}
+
+/* Phones: two product cards per row, tighter spacing, and the site's mobile type scale (28px page titles, 16px text). */
+@media (max-width:640px){
+  .cp .band{padding:22px 0 20px}
+  .cp .band .crumbs{font-size:13px;margin-bottom:10px}
+  .cp .band h1{font-size:28px;line-height:1.15;margin-bottom:8px}
+  .cp .band p{font-size:16px}
+  .cp .shell{padding:20px 0 40px}
+  .cp .bar{margin-bottom:12px}
+  .cp .bar h2,.cp .grp-h h2{font-size:22px}
+  .cp .grp-h{margin:4px 0 10px}
+  .cp .chips{gap:6px;margin-bottom:14px}
+  .cp .chip{padding:6px 11px}
+  .cp .idx-search{margin-bottom:16px}
+  .cp .idx-search .search,.cp .search{flex:1 1 100%}
+  .cp .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cp .card .bd{padding:10px 10px 12px}
+  .cp .tag{font-size:11px;padding:3px 7px;margin-bottom:8px}
+  .cp .card h3{font-size:15px;margin-bottom:4px}
+  .cp .card p{font-size:13px;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cp .card .act{flex-direction:column;align-items:stretch;gap:8px}
+  .cp .card .act .more,.cp .card .act .gq{text-align:center}
+  .cp .card .act .gq{padding:9px 10px}
+  .cp .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+  .cp .tile{padding:8px;gap:8px}
+  .cp .tile .ic,.cp .tile .ic img{width:48px;height:44px}
+  .cp .tile .ic svg{width:48px}
+  .cp .tile b{font-size:14px}
+  .cp .tile small{font-size:12px}
+  .cp .rcat{padding:14px;gap:12px;margin-bottom:18px}
+  .cp .pd h1{font-size:28px}
+  .cp .pd .lede{font-size:16px;margin-bottom:14px}
+  .cp .btns .btn{flex:1 1 auto;justify-content:center}
+  .cp .specs{margin-top:16px}
+  .cp .specs h2,.cp .rel h2{font-size:20px}
+  .cp .rel{margin-top:22px}
+  .cp .arch-alt{margin-top:18px;padding:12px 14px}
+}
