@@ -158,6 +158,9 @@
   background: #f27823;
 }
 
+/* Desktop only: the orange rule above the trust row (drawn here, not in the artwork, so it never drifts onto the text). */
+.ltRule { display: none; }
+
 .ltTrust {
   position: absolute;
   left: 7.6cqw;
@@ -354,6 +357,19 @@
   }
 
   .ltDivider { height: calc(2.1 * var(--u)); }
+
+  .ltRule {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 83.75%;
+    /* Same length as the line in the original artwork: it ends 870px (of 1920) before the
+       right edge of the image, which is right-aligned and scaled to cover the frame. */
+    width: calc(100cqw - 870 * max(100cqw / 1920, 100cqh / 800));
+    height: max(2px, calc(0.156 * var(--u)));
+    background: linear-gradient(to right, #f27823 0%, #f27823 62%, rgba(242, 120, 35, 0) 100%);
+    pointer-events: none;
+  }
 
   .ltTrust {
     left: 6.65cqw;

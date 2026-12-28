@@ -69,6 +69,7 @@ function LightingBanner({ onDownloadCatalogue }: { onDownloadCatalogue: () => vo
           </div>
         </div>
       </div>
+      <span className={s.ltRule} aria-hidden="true" />
       <ul className={`${s.body} ${s.ltTrust}`}>
         <li className={s.ltTrustItem}>
           <Award className={s.ltTrustIcon} strokeWidth={1.5} aria-hidden="true" />
