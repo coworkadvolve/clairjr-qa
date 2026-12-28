@@ -140,13 +140,21 @@ export function AboutPage({ content }: AboutPageProps) {
             </h2>
           </div>
 
-          <div className="overflow-hidden bg-white lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:self-center">
+          <div className="relative overflow-hidden bg-white lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:self-center">
             <img
               src="/about/jg-group-mumbai.webp"
               alt="Mumbai: the Bandra-Worli Sea Link and the Marine Drive skyline"
               className="block h-auto w-full object-contain"
               loading="lazy"
               decoding="async"
+            />
+            {/* JG Group logo, top-right corner; the shadow keeps the white mark readable on the light sky. */}
+            <img
+              src="/about/jg-logo-white.svg"
+              alt="JG Group"
+              width={68}
+              height={47}
+              className="absolute right-3 top-3 h-auto w-14 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)] md:right-5 md:top-5 md:w-20"
             />
           </div>
 
