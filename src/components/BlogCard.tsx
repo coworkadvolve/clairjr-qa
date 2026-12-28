@@ -25,7 +25,7 @@ export function BlogCard({ post, compact = false }: { post: BlogPost; compact?: 
           <span className="text-neutral-300">•</span>
           <time className="text-neutral-500" dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
         </div>
-        <h3 className={`mb-3 font-bold leading-tight text-neutral-900 ${compact ? 'text-xl md:text-2xl' : 'text-2xl'}`}>
+        <h3 className={`mb-3 font-bold leading-tight text-neutral-900 ${compact ? 'text-[1.25rem] md:text-[1.5rem]' : 'text-2xl'}`}>
           <Link href={routes.blogPost(post.slug)} className="transition-colors hover:text-brand-orange">{post.title}</Link>
         </h3>
         <p className="mb-6 line-clamp-3 flex-1 leading-relaxed text-neutral-600">{post.excerpt}</p>

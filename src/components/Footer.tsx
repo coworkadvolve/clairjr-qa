@@ -170,10 +170,11 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
 
           <div className="col-span-2 md:col-span-1">
             <h3 className="text-white font-semibold text-base md:text-lg mb-3 md:mb-6">Our Locations</h3>
-            <div className="grid grid-cols-3 gap-x-3 gap-y-2 text-sm md:grid-cols-2">
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm md:grid md:grid-cols-2 md:gap-2">
               {siteSettings.locations.map((location) => (
-                <div key={location} className="flex items-center gap-2">
-                  <MapPin size={14} className="text-brand-orange flex-shrink-0" />
+                <div key={location} className="flex items-center gap-1.5 md:gap-2">
+                  <MapPin size={14} className="text-brand-orange flex-shrink-0 hidden md:block" />
+                  <span className="text-brand-orange md:hidden" aria-hidden="true">•</span>
                   <span>{location}</span>
                 </div>
               ))}

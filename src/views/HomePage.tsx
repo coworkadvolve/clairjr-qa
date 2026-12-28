@@ -184,7 +184,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
                     <p className="text-white/70 text-[10px] font-semibold tracking-[0.2em] mb-1.5 uppercase">
                       / Industry
                     </p>
-                    <h3 className="text-sm sm:text-xl font-bold text-white uppercase tracking-wider">
+                    <h3 className="text-[0.875rem] sm:text-xl font-bold text-white uppercase tracking-wider">
                       {industry.title}
                     </h3>
                   </div>

@@ -300,7 +300,7 @@ export function AboutPage({ content }: AboutPageProps) {
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange md:mb-4 md:text-sm">
                     {leader.role}
                   </p>
-                  <h3 className="mb-2 text-xl font-bold leading-tight text-neutral-900 md:mb-5 md:text-[2rem]">{leader.name}</h3>
+                  <h3 className="mb-2 text-[1.25rem] font-bold leading-tight text-neutral-900 md:mb-5 md:text-[2rem]">{leader.name}</h3>
                   <div className="space-y-4 text-base leading-relaxed">
                     {leader.description.split('\n\n').map((paragraph, paragraphIndex) => (
                       <p
