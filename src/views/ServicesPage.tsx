@@ -109,7 +109,7 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
               <div className="bg-neutral-50 p-4 md:p-6 border border-neutral-200 text-center h-full">
                 <div className="text-4xl md:text-5xl font-bold text-brand-orange/20 mb-2 md:mb-4">{step.number}</div>
                 <h3 className="text-lg font-semibold mb-2 md:mb-3 text-neutral-900">{step.title}</h3>
-                <p className="text-sm text-neutral-600">{step.description}</p>
+                <p className={`text-neutral-600 ${DESC}`}>{step.description}</p>
               </div>
               {index < processSteps.length - 1 && (
                 <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-brand-orange"></div>
@@ -188,7 +188,7 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
           <h2 className={`mb-4 md:mb-6 ${TITLE}`}>
             Ready to Get Started?
           </h2>
-          <p className={`mb-6 md:mb-8 text-neutral-400 md:text-lg ${DESC}`}>
+          <p className={`mb-6 md:mb-8 text-neutral-400 ${DESC}`}>
             Let's discuss how our services can transform your lighting infrastructure.
           </p>
           <Link href={routes.contact}>
