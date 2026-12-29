@@ -298,10 +298,10 @@ export function FranchisePage() {
 
       <Section background="gray" paddingClassName={SECTION_PY}>
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className={`mb-4 md:mb-6 text-neutral-900 ${TITLE}`}>
+          <h2 className={`mb-3 md:mb-4 text-neutral-900 ${TITLE}`}>
             Ready to Start Your Journey?
           </h2>
-          <p className={`text-neutral-600 mb-6 md:mb-8 ${DESC}`}>
+          <p className={`text-neutral-600 mb-6 ${DESC}`}>
             Join our growing network of successful franchise partners and be part of India's lighting revolution. For more information, you can also reach us directly.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">

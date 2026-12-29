@@ -87,12 +87,12 @@ export function CataloguePage({ catalogues, certificationsSection }: CataloguePa
 
       <Section background="gray" paddingClassName={SECTION_PY}>
         <div>
-          <div className="bg-white border border-neutral-200 rounded-lg p-6 md:p-12">
+          <div className="bg-white border border-neutral-200 rounded-lg p-6 md:p-10">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className={`mb-3 md:mb-4 text-neutral-900 ${TITLE}`}>
                 Need More Information?
               </h2>
-              <p className={`text-neutral-600 mb-6 md:mb-8 ${DESC}`}>
+              <p className={`text-neutral-600 mb-6 ${DESC}`}>
                 Our team is ready to provide detailed product information, custom solutions, and technical support.
                 Contact us for personalized assistance with your lighting requirements.
               </p>

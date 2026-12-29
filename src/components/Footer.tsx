@@ -34,9 +34,9 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
   const { address } = siteSettings;
 
   return (
-    <footer className="bg-neutral-900 text-neutral-300">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl py-10 md:py-16">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mb-8 md:mb-12">
+    <footer className="bg-neutral-900 text-neutral-300 border-t border-neutral-800">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl pt-10 pb-5 md:pt-12 md:pb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-7 mb-6 md:mb-10">
           <div className="col-span-2 lg:col-span-1">
             <img
               src="/logo/clair-white-png.png"
@@ -182,7 +182,7 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-t border-neutral-800 pt-6 md:pt-8">
+        <div className="border-t border-neutral-800 pt-5">
           <div className="flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 text-[0.875rem] text-center md:text-left">
             <p>© {new Date().getFullYear()} {siteSettings.companyName}. All rights reserved.</p>
             <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:gap-6">

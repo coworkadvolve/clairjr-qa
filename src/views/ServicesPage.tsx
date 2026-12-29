@@ -183,12 +183,12 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
 
       {certificationsSection}
 
-      <Section background="dark" paddingClassName={SECTION_PY}>
+      <Section background="dark" paddingClassName="py-10 md:py-12">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className={`mb-4 md:mb-6 ${TITLE}`}>
+          <h2 className={`mb-3 md:mb-4 ${TITLE}`}>
             Ready to Get Started?
           </h2>
-          <p className={`mb-6 md:mb-8 text-neutral-400 ${DESC}`}>
+          <p className={`mb-6 text-neutral-400 ${DESC}`}>
             Let's discuss how our services can transform your lighting infrastructure.
           </p>
           <Link href={routes.contact}>

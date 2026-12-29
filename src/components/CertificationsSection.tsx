@@ -1,5 +1,6 @@
 import { Award } from 'lucide-react';
 import { Section } from './Section';
+import { SECTION_PY } from '@/lib/ui';
 
 type CertificationsSectionProps = {
   title: string;
@@ -12,8 +13,8 @@ type CertificationsSectionProps = {
 /** "Certifications & Standards" block from the About page, shared by the other site pages. */
 export function CertificationsSection({ title, subtitle, certifications, compact = false }: CertificationsSectionProps) {
   return (
-    <Section background="white" paddingClassName={compact ? 'py-10 md:py-16' : undefined}>
-      <div className={compact ? 'mb-8 text-center md:mb-12' : 'mb-10 text-center md:mb-16'}>
+    <Section background="white" paddingClassName={compact ? SECTION_PY : undefined}>
+      <div className={compact ? 'mb-6 text-center md:mb-10' : 'mb-10 text-center md:mb-16'}>
         <h2
           className={`mb-4 font-bold leading-tight text-neutral-900 md:text-[2.5rem] ${
             compact ? 'text-[1.75rem]' : 'text-[1.875rem]'

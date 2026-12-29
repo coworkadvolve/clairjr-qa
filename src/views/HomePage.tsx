@@ -428,12 +428,12 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
 
       {faqSection}
 
-      <Section background="dark" paddingClassName="pt-10 pb-8 md:pt-16 md:pb-12">
+      <Section background="dark" paddingClassName="py-10 md:py-12">
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className={`mb-4 md:mb-6 ${TITLE}`}>
+          <h2 className={`mb-3 md:mb-4 ${TITLE}`}>
             Ready to Transform Your Space?
           </h2>
-          <p className={`mb-6 md:mb-8 text-neutral-400 ${DESC}`}>
+          <p className={`mb-6 text-neutral-400 ${DESC}`}>
             Get in touch with our lighting experts for a customized solution tailored to your needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">

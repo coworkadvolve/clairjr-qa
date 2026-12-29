@@ -29,13 +29,13 @@ export function FaqSection({
     <Section background={background} paddingClassName={SECTION_PY}>
       <JsonLd data={faqPageJsonLd(faqs, path)} />
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-6 md:mb-10">
+        <div className="text-center mb-5 md:mb-8">
           <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>{title}</h2>
           {intro && <p className={`text-neutral-600 ${DESC}`}>{intro}</p>}
         </div>
         <div className="divide-y divide-neutral-200 border-y border-neutral-200">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group py-4 md:py-5">
+            <details key={faq.question} className="group py-3.5 md:py-4">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 md:gap-6 text-left text-base md:text-lg font-semibold text-neutral-900 [&::-webkit-details-marker]:hidden">
                 <h3 className="text-base font-semibold md:text-lg">{faq.question}</h3>
                 <span

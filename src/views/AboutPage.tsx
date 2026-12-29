@@ -205,7 +205,7 @@ export function AboutPage({ content }: AboutPageProps) {
         </CardCarousel>
       </Section>
 
-      <section className="bg-white py-10 md:py-16">
+      <section className="bg-white py-10 md:py-14">
         <div className="grid items-stretch overflow-hidden lg:grid-cols-[3fr_2fr]">
           <div className="relative min-h-[260px] md:min-h-[420px] lg:min-h-0">
             <img
@@ -361,11 +361,11 @@ export function AboutPage({ content }: AboutPageProps) {
         compact
       />
 
-      <section className="bg-brand-orange py-10 text-white md:py-16">
+      <section className="bg-brand-orange py-10 text-white md:py-12">
         <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className={`mb-4 md:mb-6 ${TITLE}`}>{content.ctaTitle}</h2>
-            <p className="mb-6 text-base text-white/90 md:mb-8">{content.ctaText}</p>
+            <h2 className={`mb-3 md:mb-4 ${TITLE}`}>{content.ctaTitle}</h2>
+            <p className="mb-6 text-base text-white/90">{content.ctaText}</p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
               <Link href={routes.contact}>
                 <Button variant="primary" size="lg" className="bg-neutral-900 hover:bg-neutral-800">
