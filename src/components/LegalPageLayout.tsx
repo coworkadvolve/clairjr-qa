@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Section } from './Section';
-import { CARD_TITLE, DESC, HERO_PY, SECTION_PY, TITLE } from '@/lib/ui';
+import { HERO_PY, SECTION_PY, TITLE } from '@/lib/ui';
 
 interface LegalPageLayoutProps {
   title: string;
