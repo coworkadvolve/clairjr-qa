@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle, Building2 } from 'lucide-react';
 import { Section } from '../components/Section';
+import { CARD_TITLE, DESC, HERO_PY, SECTION_PY, TITLE } from '@/lib/ui';
 import { Button } from '../components/Button';
 import { dataService, ContactSubmission } from '../lib/data';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
@@ -70,26 +71,26 @@ export function ContactPage() {
 
   return (
     <div>
-      <section className="bg-neutral-900 text-white py-20">
+      <section className={`bg-neutral-900 text-white ${HERO_PY}`}>
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact</h1>
-          <p className="text-xl text-neutral-300 max-w-3xl">
+          <h1 className={`mb-3 ${TITLE}`}>Contact</h1>
+          <p className={`text-neutral-300 max-w-3xl ${DESC}`}>
             Reach us
           </p>
         </div>
       </section>
 
-      <Section background="white">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <Section background="white" paddingClassName={SECTION_PY}>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
           <div className="lg:col-span-2">
-            <h2 className="text-3xl font-bold mb-6 text-neutral-900">Send Us a Message</h2>
+            <h2 className={`mb-5 md:mb-6 text-neutral-900 ${TITLE}`}>Send Us a Message</h2>
 
             {submitted && (
               <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded flex items-start gap-3 animate-slide-up">
                 <CheckCircle className="text-green-600 flex-shrink-0 mt-0.5" size={20} />
                 <div>
                   <div className="font-semibold text-green-900">Message Sent Successfully!</div>
-                  <div className="text-sm text-green-700">We'll get back to you within 24 hours.</div>
+                  <div className="text-[0.875rem] text-green-700">We'll get back to you within 24 hours.</div>
                 </div>
               </div>
             )}
@@ -103,7 +104,7 @@ export function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-neutral-700">
+                  <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                     Full Name *
                   </label>
                   <input
@@ -118,7 +119,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-neutral-700">
+                  <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                     Email Address *
                   </label>
                   <input
@@ -133,7 +134,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-neutral-700">
+                  <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                     Phone Number
                   </label>
                   <input
@@ -147,7 +148,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-neutral-700">
+                  <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                     Company Name
                   </label>
                   <input
@@ -162,7 +163,7 @@ export function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Inquiry Type *
                 </label>
                 <select
@@ -181,7 +182,7 @@ export function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Message *
                 </label>
                 <textarea
@@ -214,10 +215,10 @@ export function ContactPage() {
             </form>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6 md:space-y-8">
             <div>
-              <h3 className="text-2xl font-bold mb-6 text-neutral-900">Contact Information</h3>
-              <div className="space-y-6">
+              <h3 className={`mb-4 md:mb-6 font-bold ${CARD_TITLE}`}>Contact Information</h3>
+              <div className="space-y-5 md:space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-brand-orange/10 rounded flex items-center justify-center flex-shrink-0">
                     <Building2 className="text-brand-orange" size={24} />
@@ -290,9 +291,9 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-neutral-50 p-6 border border-neutral-200">
-              <h3 className="font-semibold text-lg mb-3 text-neutral-900">Quick Response Guarantee</h3>
-              <p className="text-neutral-600 text-sm">
+            <div className="bg-neutral-50 p-5 md:p-6 border border-neutral-200">
+              <h3 className="font-semibold text-lg mb-2 md:mb-3 text-neutral-900">Quick Response Guarantee</h3>
+              <p className={`text-neutral-600 ${DESC}`}>
                 We aim to respond to all inquiries within 24 hours during business days. For urgent matters, please call our phone number directly.
               </p>
             </div>
@@ -300,15 +301,15 @@ export function ContactPage() {
         </div>
       </Section>
 
-      <Section background="gray">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">
+      <Section background="gray" paddingClassName={SECTION_PY}>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className={`mb-3 text-neutral-900 ${TITLE}`}>
             Our Locations
           </h2>
-          <p className="text-xl text-neutral-600">We serve clients across multiple locations worldwide</p>
+          <p className={`text-neutral-600 ${DESC}`}>We serve clients across multiple locations worldwide</p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
           {[
             'Delhi',
             'Chennai',
@@ -326,13 +327,13 @@ export function ContactPage() {
           ].map((location) => (
             <div
               key={location}
-              className="bg-white p-4 border border-neutral-200 hover:shadow-lg transition-all group"
+              className="bg-white p-3 md:p-4 border border-neutral-200 hover:shadow-lg transition-all group"
             >
               <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 bg-brand-orange/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <MapPin className="text-brand-orange" size={20} />
+                <div className="w-8 h-8 md:w-10 md:h-10 bg-brand-orange/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <MapPin className="text-brand-orange" size={18} />
                 </div>
-                <span className="font-medium text-neutral-900 text-sm text-center">{location}</span>
+                <span className="font-medium text-neutral-900 text-[0.875rem] md:text-base text-center">{location}</span>
               </div>
             </div>
           ))}

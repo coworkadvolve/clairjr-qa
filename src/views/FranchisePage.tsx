@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Send, CheckCircle, Handshake, TrendingUp, Users, Shield, Building2 } from 'lucide-react';
 import { Section } from '../components/Section';
+import { CARD_TITLE, DESC, HERO_PY, SECTION_PY, TITLE } from '@/lib/ui';
 import { Button } from '../components/Button';
 import { dataService, FranchiseSubmission } from '../lib/data';
 import { routes } from '@/lib/routes';
@@ -75,32 +76,32 @@ export function FranchisePage() {
 
   return (
     <div>
-      <section className="bg-neutral-900 text-white py-20">
+      <section className={`bg-neutral-900 text-white ${HERO_PY}`}>
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Franchise</h1>
-          <p className="text-xl text-neutral-300 max-w-3xl">
+          <h1 className={`mb-3 ${TITLE}`}>Franchise</h1>
+          <p className={`text-neutral-300 max-w-3xl ${DESC}`}>
             To understand further opportunities
           </p>
         </div>
       </section>
 
-      <Section background="white">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <Section background="white" paddingClassName={SECTION_PY}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <div>
-            <div className="mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-neutral-900">
+            <div className="mb-8 md:mb-12">
+              <h2 className={`mb-4 md:mb-6 text-neutral-900 ${TITLE}`}>
                 Join the Clair Family
               </h2>
-              <p className="text-lg text-neutral-600 leading-relaxed mb-6">
+              <p className={`text-neutral-600 mb-4 md:mb-6 ${DESC}`}>
                 Become a part of India's leading lighting solutions provider. With over 18 years of experience and a presence in 13+ locations worldwide, Clair offers you a proven business model with exceptional growth potential.
               </p>
-              <p className="text-lg text-neutral-600 leading-relaxed">
+              <p className={`text-neutral-600 ${DESC}`}>
                 As a Clair franchise partner, you'll benefit from our brand reputation, comprehensive training, ongoing support, and access to our extensive product portfolio.
               </p>
             </div>
 
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-neutral-900 mb-6">Why Partner With Us?</h3>
+            <div className="space-y-5 md:space-y-6">
+              <h3 className={`mb-4 md:mb-6 font-bold ${CARD_TITLE}`}>Why Partner With Us?</h3>
 
               {[
                 {
@@ -124,7 +125,7 @@ export function FranchisePage() {
                   description: 'ISO 9001 certified products with 5-year warranty, ensuring customer satisfaction and repeat business'
                 }
               ].map((benefit, index) => (
-                <div key={index} className="flex gap-4 items-start border-l-4 border-brand-orange pl-6 py-2">
+                <div key={index} className="flex gap-4 items-start border-l-4 border-brand-orange pl-4 md:pl-6 py-1 md:py-2">
                   <div className="flex-shrink-0 w-12 h-12 bg-brand-orange/10 rounded flex items-center justify-center">
                     <benefit.icon className="text-brand-orange" size={24} />
                   </div>
@@ -137,15 +138,15 @@ export function FranchisePage() {
             </div>
           </div>
 
-          <div className="bg-neutral-50 p-8 border border-neutral-200 sticky top-24">
+          <div className="bg-neutral-50 p-5 md:p-8 border border-neutral-200 lg:sticky lg:top-24">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 bg-brand-orange rounded flex items-center justify-center">
                 <Handshake className="text-white" size={24} />
               </div>
-              <h2 className="text-2xl font-bold text-neutral-900">Express Your Interest</h2>
+              <h2 className={`font-bold ${CARD_TITLE}`}>Express Your Interest</h2>
             </div>
 
-            <p className="text-neutral-600 mb-6">
+            <p className={`text-neutral-600 mb-5 md:mb-6 ${DESC}`}>
               Kindly provide your details and our franchise team will get in touch with you within 24-48 hours to discuss opportunities.
             </p>
 
@@ -154,7 +155,7 @@ export function FranchisePage() {
                 <CheckCircle className="text-green-600 flex-shrink-0 mt-0.5" size={20} />
                 <div>
                   <div className="font-semibold text-green-900">Application Submitted Successfully!</div>
-                  <div className="text-sm text-green-700">Our team will contact you soon.</div>
+                  <div className="text-[0.875rem] text-green-700">Our team will contact you soon.</div>
                 </div>
               </div>
             )}
@@ -167,7 +168,7 @@ export function FranchisePage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Full Name *
                 </label>
                 <input
@@ -182,7 +183,7 @@ export function FranchisePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Email Address *
                 </label>
                 <input
@@ -197,7 +198,7 @@ export function FranchisePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Phone Number *
                 </label>
                 <input
@@ -212,7 +213,7 @@ export function FranchisePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   City/Location *
                 </label>
                 <input
@@ -227,7 +228,7 @@ export function FranchisePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Business Experience
                 </label>
                 <input
@@ -241,7 +242,7 @@ export function FranchisePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Investment Capacity
                 </label>
                 <select
@@ -260,7 +261,7 @@ export function FranchisePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-neutral-700">
+                <label className="block text-[0.875rem] font-medium mb-1.5 md:mb-2 text-neutral-700">
                   Message / Additional Details *
                 </label>
                 <textarea
@@ -295,15 +296,15 @@ export function FranchisePage() {
         </div>
       </Section>
 
-      <Section background="gray">
+      <Section background="gray" paddingClassName={SECTION_PY}>
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-neutral-900">
+          <h2 className={`mb-4 md:mb-6 text-neutral-900 ${TITLE}`}>
             Ready to Start Your Journey?
           </h2>
-          <p className="text-xl text-neutral-600 mb-8">
+          <p className={`text-neutral-600 mb-6 md:mb-8 ${DESC}`}>
             Join our growing network of successful franchise partners and be part of India's lighting revolution. For more information, you can also reach us directly.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link href={routes.contact}>
               <Button variant="secondary" size="lg">
                 Contact Us

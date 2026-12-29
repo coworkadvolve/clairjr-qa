@@ -20,7 +20,7 @@ export function BlogCard({ post, compact = false }: { post: BlogPost; compact?: 
         )}
       </Link>
       <div className={`flex flex-1 flex-col ${compact ? 'p-5 md:p-6' : 'p-6'}`}>
-        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-wider">
+        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.75rem] font-semibold uppercase tracking-wider">
           <span className="text-brand-orange">{post.category}</span>
           <span className="text-neutral-300">•</span>
           <time className="text-neutral-500" dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
@@ -30,7 +30,7 @@ export function BlogCard({ post, compact = false }: { post: BlogPost; compact?: 
         </h3>
         <p className="mb-6 line-clamp-3 flex-1 leading-relaxed text-neutral-600">{post.excerpt}</p>
         <div className="flex items-center justify-between border-t border-neutral-100 pt-4">
-          <span className="flex items-center gap-1.5 text-sm text-neutral-500"><Clock size={15} /> {post.readingTime} min read</span>
+          <span className="flex items-center gap-1.5 text-[0.875rem] text-neutral-500"><Clock size={15} /> {post.readingTime} min read</span>
           <Link href={routes.blogPost(post.slug)} className="flex items-center gap-2 font-semibold text-brand-orange">Read article <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></Link>
         </div>
       </div>

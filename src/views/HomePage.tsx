@@ -341,7 +341,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
             <Button
               variant="outline"
               size="lg"
-              className="w-full justify-center whitespace-nowrap !px-5 !text-base sm:w-auto md:!px-8 md:!text-lg bg-white border-white text-brand-orange hover:bg-brand-orange hover:text-white hover:border-brand-orange shadow-lg"
+              className="w-full justify-center whitespace-nowrap sm:w-auto bg-white border-white text-brand-orange hover:bg-brand-orange hover:text-white hover:border-brand-orange shadow-lg"
               onClick={() => setCataloguePopupOpen(true)}
             >
               <Download className="mr-2" size={20} />

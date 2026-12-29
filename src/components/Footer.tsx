@@ -43,7 +43,7 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
               alt="Clair Lighting Solutions"
               className="h-10 md:h-12 w-auto mb-4 md:mb-6 brightness-0 invert"
             />
-            <p className="text-sm mb-4 md:mb-6 leading-relaxed">
+            <p className="text-[0.875rem] mb-4 md:mb-6 leading-relaxed">
               Leading provider of eco-friendly and intelligent lighting solutions since 2006.
               Illuminating spaces with innovation and sustainability.
             </p>
@@ -105,8 +105,8 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold text-base md:text-lg mb-3 md:mb-6">Products</h3>
-            <ul className="space-y-2 md:space-y-3 text-sm">
+            <h3 className="text-white font-semibold text-base md:text-[1.125rem] mb-3 md:mb-6">Products</h3>
+            <ul className="space-y-2 md:space-y-3 text-[0.875rem]">
               {productLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-white hover:text-brand-orange transition-colors">
@@ -118,13 +118,13 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold text-base md:text-lg mb-3 md:mb-6">Quick Links</h3>
+            <h3 className="text-white font-semibold text-base md:text-[1.125rem] mb-3 md:mb-6">Quick Links</h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-3">
               {footerQuickLinks.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-white hover:text-brand-orange transition-colors text-sm"
+                    className="text-white hover:text-brand-orange transition-colors text-[0.875rem]"
                   >
                     {item.label}
                   </Link>
@@ -134,8 +134,8 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-white font-semibold text-base md:text-lg mb-3 md:mb-6">Contact Info</h3>
-            <ul className="space-y-3 md:space-y-4 text-sm">
+            <h3 className="text-white font-semibold text-base md:text-[1.125rem] mb-3 md:mb-6">Contact Info</h3>
+            <ul className="space-y-3 md:space-y-4 text-[0.875rem]">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="mt-1 flex-shrink-0 text-brand-orange" />
                 <span>
@@ -169,8 +169,8 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-white font-semibold text-base md:text-lg mb-3 md:mb-6">Our Locations</h3>
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm md:grid md:grid-cols-2 md:gap-2">
+            <h3 className="text-white font-semibold text-base md:text-[1.125rem] mb-3 md:mb-6">Our Locations</h3>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[0.875rem] md:grid md:grid-cols-2 md:gap-2">
               {siteSettings.locations.map((location) => (
                 <div key={location} className="flex items-center gap-1.5 md:gap-2">
                   <MapPin size={14} className="text-brand-orange flex-shrink-0 hidden md:block" />
@@ -183,7 +183,7 @@ export function Footer({ siteSettings, productMenu }: FooterProps) {
         </div>
 
         <div className="border-t border-neutral-800 pt-6 md:pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 text-sm text-center md:text-left">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 text-[0.875rem] text-center md:text-left">
             <p>© {new Date().getFullYear()} {siteSettings.companyName}. All rights reserved.</p>
             <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:gap-6">
               <Link href={routes.privacyPolicy} className="text-neutral-300 hover:text-brand-orange transition-colors">
