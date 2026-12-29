@@ -218,7 +218,7 @@ export function AboutPage({ content }: AboutPageProps) {
           </div>
 
           <div className="flex flex-col px-4 pt-6 sm:px-8 md:px-10 lg:px-10 lg:pt-0">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange md:mb-5 md:text-sm">
+            <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-orange md:mb-5 md:text-[0.875rem]">
               {content.tortekEyebrow}
             </p>
             <h2 className={`border-b border-neutral-200 pb-5 text-neutral-900 md:pb-6 ${TITLE}`}>{content.tortekTitle}</h2>
@@ -266,7 +266,7 @@ export function AboutPage({ content }: AboutPageProps) {
                 <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-brand-orange/10 md:mb-5 md:h-20 md:w-20">
                   <Icon className="text-brand-orange" size={30} />
                 </div>
-                <h3 className="mb-2 text-lg font-semibold leading-tight text-neutral-900 md:text-xl">{value.title}</h3>
+                <h3 className="mb-2 text-lg font-semibold leading-tight text-neutral-900 md:text-[1.5rem]">{value.title}</h3>
                 <p className="text-sm leading-relaxed text-neutral-600 md:text-base">{value.description}</p>
               </div>
             );
@@ -285,7 +285,9 @@ export function AboutPage({ content }: AboutPageProps) {
             {content.leaders.map((leader, index) => (
               <article
                 key={leader.name}
-                className="grid overflow-hidden border border-neutral-200 bg-white md:grid-cols-2"
+                className={`grid overflow-hidden border border-neutral-200 bg-white ${
+                  index % 2 === 0 ? 'md:grid-cols-[2fr_3fr]' : 'md:grid-cols-[3fr_2fr]'
+                }`}
               >
                 <div
                   className={`relative aspect-[4/3] overflow-hidden bg-neutral-200 md:aspect-auto ${
@@ -301,15 +303,15 @@ export function AboutPage({ content }: AboutPageProps) {
                   />
                 </div>
                 <div
-                  className={`flex flex-col justify-center p-5 md:p-12 ${
+                  className={`flex flex-col justify-center p-5 md:p-8 lg:px-10 lg:py-9 ${
                     index % 2 === 0 ? 'md:order-2' : 'md:order-1'
                   }`}
                 >
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange md:mb-4 md:text-sm">
+                  <p className="mb-2 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-orange md:mb-3 md:text-[0.875rem]">
                     {leader.role}
                   </p>
-                  <h3 className="mb-2 text-[1.25rem] font-bold leading-tight text-neutral-900 md:mb-5 md:text-[2rem]">{leader.name}</h3>
-                  <div className="space-y-4 text-base leading-relaxed">
+                  <h3 className="mb-2 text-[1.25rem] font-bold leading-tight text-neutral-900 md:mb-4 md:text-[1.75rem]">{leader.name}</h3>
+                  <div className="space-y-3 text-base leading-relaxed">
                     {leader.description.split('\n\n').map((paragraph, paragraphIndex) => (
                       <p
                         key={paragraph}
