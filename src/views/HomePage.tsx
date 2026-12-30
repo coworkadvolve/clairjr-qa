@@ -106,7 +106,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
               With over 20 years of experience, we've become the preferred lighting partner for businesses that demand excellence, reliability, and innovation.
             </p>
 
-            <div className="space-y-3 md:space-y-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4">
               {[
                 'In-house Manufacturing',
                 'Automated SMT Production',
@@ -116,12 +116,12 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
                 'Reliable Supply Across India',
                 'In-house Quality Testing'
               ].map((item, index) => (
-                <div key={index} className="flex gap-4 items-center">
-                  <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                <div key={index} className="flex gap-2.5 md:gap-3 items-start">
+                  <div className="flex-shrink-0 w-2 h-6 flex items-center justify-center">
                     <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-base text-neutral-900 md:text-lg">{item}</h3>
+                    <h3 className="font-semibold text-[0.9375rem] leading-6 text-neutral-900 md:text-lg md:leading-7">{item}</h3>
                   </div>
                 </div>
               ))}
