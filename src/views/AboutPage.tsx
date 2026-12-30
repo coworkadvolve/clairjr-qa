@@ -15,6 +15,7 @@ import { Section } from '../components/Section';
 import { Button } from '../components/Button';
 import { CertificationsSection } from '../components/CertificationsSection';
 import { CardCarousel } from '../components/CardCarousel';
+import { ClampOnMobile } from '../components/ClampOnMobile';
 import { CARD_TITLE, SECTION_PY, TITLE } from '@/lib/ui';
 import { routes } from '@/lib/routes';
 import type { AboutPageContent, AboutPageIcon } from '@/lib/content-types';
@@ -311,7 +312,7 @@ export function AboutPage({ content }: AboutPageProps) {
                     {leader.role}
                   </p>
                   <h3 className="mb-2 text-[1.25rem] font-bold leading-tight text-neutral-900 md:mb-4 md:text-[1.75rem]">{leader.name}</h3>
-                  <div className="space-y-3 text-base leading-relaxed">
+                  <ClampOnMobile className="space-y-3 text-base leading-relaxed">
                     {leader.description.split('\n\n').map((paragraph, paragraphIndex) => (
                       <p
                         key={paragraph}
@@ -324,7 +325,7 @@ export function AboutPage({ content }: AboutPageProps) {
                         {paragraph}
                       </p>
                     ))}
-                  </div>
+                  </ClampOnMobile>
                 </div>
               </article>
             ))}

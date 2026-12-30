@@ -55,6 +55,22 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
 
   const products = initialProducts;
 
+  const renderProduct = (product: FeaturedProduct) => (
+    <ProductCard
+      key={product.id}
+      name={product.name}
+      shortDescription={product.short_description}
+      imageUrl={product.image_url}
+      category={product.category}
+      slug={product.slug}
+      href={product.href}
+      onRequestQuote={() => {
+        setSelectedProductName(product.name);
+        setQuotePopupOpen(true);
+      }}
+    />
+  );
+
 
   return (
     <div>
@@ -113,11 +129,11 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
           </div>
 
           <div className="relative">
-            <div className="aspect-square bg-neutral-100 rounded-lg overflow-hidden">
+            <div className="aspect-[16/10] sm:aspect-[4/3] lg:aspect-square bg-neutral-100 rounded-lg overflow-hidden">
               <img
                 src={products[0]?.image_url || '/WELL glass light.webp'}
                 alt="Quality lighting"
-                className="w-full h-full object-contain p-8 md:p-12"
+                className="w-full h-full object-contain p-5 md:p-12"
               />
             </div>
             <div className="absolute -bottom-4 left-3 md:-bottom-6 md:-left-6 bg-white p-4 md:p-6 shadow-xl border border-neutral-100">
@@ -217,23 +233,18 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-            {products.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      name={product.name}
-                      shortDescription={product.short_description}
-                      imageUrl={product.image_url}
-                      category={product.category}
-                      slug={product.slug}
-                      href={product.href}
-                      onRequestQuote={() => {
-                        setSelectedProductName(product.name);
-                        setQuotePopupOpen(true);
-                      }}
-                    />
-            ))}
-          </div>
+          <>
+            {/* Phones and tablets: the first four products, no slider */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:hidden">
+              {products.slice(0, 4).map((product) => renderProduct(product))}
+            </div>
+            {/* Desktop: slider, four products per view */}
+            <div className="hidden lg:block">
+              <CardCarousel label="Featured products" desktopPerView={4}>
+                {products.map((product) => renderProduct(product))}
+              </CardCarousel>
+            </div>
+          </>
         )}
 
         <div className="text-center mt-8 md:mt-12">

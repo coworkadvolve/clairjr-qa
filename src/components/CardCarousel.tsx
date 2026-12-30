@@ -6,13 +6,15 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 interface CardCarouselProps {
   children: ReactNode;
   label: string;
+  /** Cards per view from the lg breakpoint (default 3). */
+  desktopPerView?: 3 | 4;
 }
 
 /**
  * Horizontal card carousel: swipe or use the arrows. One card per view on phones (with the next one
  * peeking in), two on tablets, three on desktop. Arrows hide when every card already fits.
  */
-export function CardCarousel({ children, label }: CardCarouselProps) {
+export function CardCarousel({ children, label, desktopPerView = 3 }: CardCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -57,7 +59,11 @@ export function CardCarousel({ children, label }: CardCarouselProps) {
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {Children.map(children, (child) => (
-          <div className="flex shrink-0 basis-[86%] snap-start [&>*]:w-full sm:basis-[60%] md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
+          <div
+            className={`flex shrink-0 basis-[86%] snap-start [&>*]:w-full sm:basis-[60%] md:basis-[calc((100%-1.5rem)/2)] ${
+              desktopPerView === 4 ? 'lg:basis-[calc((100%-4.5rem)/4)]' : 'lg:basis-[calc((100%-3rem)/3)]'
+            }`}
+          >
             {child}
           </div>
         ))}

@@ -83,10 +83,12 @@ export function ServicesPage({ certificationsSection }: { certificationsSection?
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
           {services.map((service, index) => (
             <div key={index} className="bg-white p-5 md:p-8 border border-neutral-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 md:w-16 md:h-16 bg-brand-orange/10 rounded-full flex items-center justify-center mb-4 md:mb-6">
-                <service.icon className="text-brand-orange" size={28} />
+              <div className="flex items-center gap-4 mb-3 md:mb-4">
+                <div className="w-12 h-12 md:w-14 md:h-14 flex-shrink-0 bg-brand-orange/10 rounded-full flex items-center justify-center">
+                  <service.icon className="text-brand-orange" size={26} />
+                </div>
+                <h3 className={CARD_TITLE}>{service.title}</h3>
               </div>
-              <h3 className={`mb-2 md:mb-4 ${CARD_TITLE}`}>{service.title}</h3>
               <p className={`text-neutral-700 ${DESC}`}>{service.description}</p>
             </div>
           ))}
