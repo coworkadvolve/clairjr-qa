@@ -107,21 +107,24 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
             </p>
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4">
+              {/* [first line, second line] on phones, so every point takes two lines there; one line from md up */}
               {[
-                'In-house Manufacturing',
-                'Automated SMT Production',
-                'Dedicated R&D Facility',
-                'Pan-India Support Network',
-                'Project Design Assistance',
-                'Reliable Supply Across India',
-                'In-house Quality Testing'
-              ].map((item, index) => (
+                ['In-house', 'Manufacturing'],
+                ['Automated SMT', 'Production'],
+                ['Dedicated R&D', 'Facility'],
+                ['Pan-India Support', 'Network'],
+                ['Project Design', 'Assistance'],
+                ['Reliable Supply', 'Across India'],
+                ['In-house Quality', 'Testing'],
+              ].map(([first, second], index) => (
                 <div key={index} className="flex gap-2.5 md:gap-3 items-start">
                   <div className="flex-shrink-0 w-2 h-6 flex items-center justify-center">
                     <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-[0.9375rem] leading-6 text-neutral-900 md:text-lg md:leading-7">{item}</h3>
+                    <h3 className="font-semibold text-[0.9375rem] leading-6 text-neutral-900 md:text-lg md:leading-7">
+                      <span className="block md:inline">{first}</span> <span className="block md:inline">{second}</span>
+                    </h3>
                   </div>
                 </div>
               ))}
