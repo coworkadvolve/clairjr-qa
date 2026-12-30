@@ -129,11 +129,11 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
           </div>
 
           <div className="relative">
-            <div className="aspect-[16/10] sm:aspect-[4/3] lg:aspect-square bg-neutral-100 rounded-lg overflow-hidden">
+            <div className="aspect-square bg-neutral-100 rounded-lg overflow-hidden">
               <img
                 src={products[0]?.image_url || '/WELL glass light.webp'}
                 alt="Quality lighting"
-                className="w-full h-full object-contain p-5 md:p-12"
+                className="w-full h-full object-contain p-8 md:p-12"
               />
             </div>
             <div className="absolute -bottom-4 left-3 md:-bottom-6 md:-left-6 bg-white p-4 md:p-6 shadow-xl border border-neutral-100">
@@ -205,7 +205,7 @@ export function HomePage({ initialProducts, testimonials, catalogues, blogPosts,
                     </h3>
                   </div>
                   
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 lg:absolute lg:right-4 lg:top-4 lg:w-9 lg:h-9 flex-shrink-0 ml-2 sm:ml-4 lg:ml-0 rounded-full bg-[#f26c4f] flex items-center justify-center transform group-hover:scale-110 transition-transform">
+                  <div className="absolute right-3 top-3 sm:right-4 sm:top-4 w-8 h-8 sm:w-10 sm:h-10 lg:w-9 lg:h-9 flex-shrink-0 rounded-full bg-[#f26c4f] flex items-center justify-center transform group-hover:scale-110 transition-transform">
                     <ArrowRight className="text-white" size={18} />
                   </div>
                 </div>
